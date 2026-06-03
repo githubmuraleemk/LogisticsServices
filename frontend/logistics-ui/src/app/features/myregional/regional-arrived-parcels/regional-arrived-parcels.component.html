@@ -1,0 +1,109 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header-section">
+    <h2>📦 Arrived Destination Parcels</h2>
+
+    <div class="top-controls">
+      <label>Rows Per Page:</label>
+
+      <select [(ngModel)]="rowsPerPage" (change)="onRowsPerPageChange()">
+        <option [ngValue]="5">5</option>
+        <option [ngValue]="10">10</option>
+        <option [ngValue]="20">20</option>
+        <option [ngValue]="50">50</option>
+        <option [ngValue]="'All'">All</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-panel">
+    <input
+      type="text"
+      placeholder="Tracking Number"
+      [(ngModel)]="trackingNumber"
+      (input)="applyFilters()"
+    />
+
+    <input
+      type="text"
+      placeholder="From Branch"
+      [(ngModel)]="fromBranch"
+      (input)="applyFilters()"
+    />
+
+    <input
+      type="text"
+      placeholder="From Region"
+      [(ngModel)]="fromRegion"
+      (input)="applyFilters()"
+    />
+
+    <input type="date" [(ngModel)]="bookingDate" (change)="applyFilters()" />
+  </div>
+
+  <!-- Table -->
+  <table class="parcel-table">
+    <thead>
+      <tr>
+        <th class="checkbox-col">
+          <input type="checkbox" (change)="toggleMarkAll($event)" />
+        </th>
+
+        <th>Tracking No</th>
+        <th>From Branch</th>
+        <th>From Region</th>
+        <th>Booking Date</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let parcel of paginatedParcels">
+        <td class="checkbox-col">
+          <input
+            type="checkbox"
+            [checked]="selectedTrackingNumbers.includes(parcel.trackingNumber)"
+            (change)="toggleParcel(parcel.trackingNumber, $event)"
+          />
+        </td>
+
+        <td class="tracking">
+          {{ parcel.trackingNumber }}
+        </td>
+
+        <td>
+          {{ branchMap[parcel.bookingBranchId] }}
+        </td>
+
+        <td>
+          {{ regionMap[parcel.bookingRegionalId] }}
+        </td>
+
+        <td>
+          {{ parcel.bookingDate | date: "dd-MM-yyyy" }}
+        </td>
+      </tr>
+
+      <!-- Empty State -->
+      <tr *ngIf="paginatedParcels.length === 0">
+        <td colspan="5" class="no-data">No arrived parcels found</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Pagination -->
+  <div class="pagination" *ngIf="rowsPerPage !== 'All'">
+    <button
+      *ngFor="let page of pages"
+      (click)="onPageChange(page)"
+      [class.active]="currentPage === page"
+    >
+      {{ page }}
+    </button>
+  </div>
+
+  <!-- Action -->
+  <div class="action-panel">
+    <button class="arrive-btn" (click)="markArrived()">Mark Arrived</button>
+  </div>
+</div>

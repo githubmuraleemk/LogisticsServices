@@ -1,0 +1,82 @@
+<div class="page-container">
+  <!-- Search Card -->
+
+  <div class="card search-card">
+    <h2>🔍 Customer Search</h2>
+
+    <div class="grid-3">
+      <input placeholder="Name" [(ngModel)]="search.name" />
+      <input placeholder="Mobile" [(ngModel)]="search.mobile" />
+      <input placeholder="Phone" />
+
+      <input placeholder="Email" />
+      <input placeholder="City" [(ngModel)]="search.city" />
+      <input placeholder="Status" />
+    </div>
+
+    <div class="action-row">
+      <button class="btn-primary" (click)="searchCustomer()">Search</button>
+
+      <button class="btn-success">+ Add Customer</button>
+    </div>
+  </div>
+
+  <!-- Results + Selection Row -->
+
+  <div class="results-layout">
+    <!-- Search Results -->
+
+    <div class="card results-card">
+      <h3>📋 Search Results</h3>
+
+      <div
+        *ngFor="let c of customers"
+        class="result-card"
+        (click)="selectCustomer(c)"
+      >
+        <div class="name">
+          {{ c.name }}
+        </div>
+
+        <div class="meta">
+          📞 {{ c.mobile }} &nbsp; | &nbsp; 📍 {{ c.city }}
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="customers.length === 0">
+        No customers found
+      </div>
+    </div>
+
+    <!-- Selected Customer -->
+
+    <div class="card selected-card" *ngIf="selectedCustomer">
+      <h3>👤 Selected Customer</h3>
+
+      <div class="customer-info">
+        <div class="info-row">
+          <span class="label">Name</span>
+          <span>{{ selectedCustomer.name }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">Mobile</span>
+          <span>{{ selectedCustomer.mobile }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">City</span>
+          <span>{{ selectedCustomer.city }}</span>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-primary" (click)="proceedBooking()">
+          🚀 Proceed Booking
+        </button>
+
+        <button class="btn-secondary" (click)="clearSelection()">Clear</button>
+      </div>
+    </div>
+  </div>
+</div>

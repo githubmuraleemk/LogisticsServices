@@ -1,0 +1,108 @@
+<div class="page-container">
+  <h2 class="page-title">🚚 Driver Management</h2>
+
+  <!-- 🔍 SEARCH -->
+  <div class="card">
+    <div class="search-row">
+      <input
+        type="text"
+        placeholder="Name"
+        [(ngModel)]="search.name"
+        (input)="applyFilter()"
+      />
+
+      <input
+        type="text"
+        placeholder="Mobile"
+        [(ngModel)]="search.mobile"
+        (input)="applyFilter()"
+      />
+
+      <select [(ngModel)]="search.status" (change)="applyFilter()">
+        <option value="">All Status</option>
+        <option value="ACTIVE">ACTIVE</option>
+        <option value="INACTIVE">INACTIVE</option>
+      </select>
+
+      <button class="btn-primary add-btn" (click)="openAdd()">+ Add</button>
+    </div>
+  </div>
+
+  <!-- 📊 TABLE -->
+  <div class="card">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Mobile</th>
+          <th>License</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let d of filtered">
+          <td>{{ d.driverId }}</td>
+          <td>{{ d.name }}</td>
+          <td>{{ d.mobile }}</td>
+          <td>{{ d.licenseNumber }}</td>
+          <td>{{ d.status }}</td>
+          <td class="actions">
+            <button class="btn-edit" (click)="openEdit(d)">Edit</button>
+            <button class="btn-delete" (click)="delete(d.driverId!)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="loading" class="loader">Loading...</div>
+  </div>
+
+  <!-- 🧾 MODAL -->
+  <div class="modal-backdrop" *ngIf="showModal">
+    <div class="modal-card">
+      <h3>{{ editMode ? "Edit Driver" : "Add Driver" }}</h3>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Name</label>
+          <input [(ngModel)]="form.name" />
+        </div>
+
+        <div class="form-field">
+          <label>Mobile</label>
+          <input [(ngModel)]="form.mobile" />
+        </div>
+
+        <div class="form-field">
+          <label>License Number</label>
+          <input [(ngModel)]="form.licenseNumber" />
+        </div>
+
+        <div class="form-field">
+          <label>Status</label>
+          <select [(ngModel)]="form.status">
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="INACTIVE">INACTIVE</option>
+          </select>
+        </div>
+
+        <div class="form-field full">
+          <label>Address</label>
+          <textarea [(ngModel)]="form.address"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-primary" (click)="save()">Save</button>
+        <button class="btn-delete" *ngIf="editMode">Delete</button>
+        <button class="btn-secondary" (click)="reset()">Reset</button>
+        <button class="btn-light" (click)="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

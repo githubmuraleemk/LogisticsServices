@@ -1,0 +1,152 @@
+<div class="page-container">
+  <h2 class="page-title">👤 Customer Management</h2>
+
+  <!-- 🔍 Search + Add -->
+  <div class="card">
+    <div class="search-row">
+      <input
+        placeholder="Name"
+        [(ngModel)]="search.name"
+        (input)="applyFilter()"
+      />
+
+      <input
+        placeholder="Mobile"
+        [(ngModel)]="search.mobile"
+        (input)="applyFilter()"
+      />
+
+      <input
+        placeholder="City"
+        [(ngModel)]="search.city"
+        (input)="applyFilter()"
+      />
+
+      <select [(ngModel)]="search.status" (change)="applyFilter()">
+        <option value="">All Status</option>
+        <option value="ACTIVE">ACTIVE</option>
+        <option value="INACTIVE">INACTIVE</option>
+      </select>
+
+      <button class="btn-primary add-btn" (click)="addNew()">+ Add</button>
+    </div>
+  </div>
+
+  <!-- 📋 Table -->
+  <div class="card">
+    <div *ngIf="loading" class="loader">Loading...</div>
+
+    <table class="data-table" *ngIf="!loading">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Mobile</th>
+          <th>City</th>
+          <th>Status</th>
+          <th style="width: 160px">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let c of filtered">
+          <td>{{ c.customerId }}</td>
+          <td>{{ c.name }}</td>
+          <td>{{ c.customerType }}</td>
+          <td>{{ c.mobile }}</td>
+          <td>{{ c.city }}</td>
+          <td>{{ c.status }}</td>
+
+          <td class="actions">
+            <button class="btn-edit" (click)="edit(c)">Edit</button>
+            <button class="btn-delete" (click)="delete(c)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ✅ MODAL -->
+  <div class="modal-backdrop" *ngIf="editMode">
+    <div class="modal-card wide">
+      <h3>
+        {{ selected.customerId ? "✏️ Edit Customer" : "➕ Add Customer" }}
+      </h3>
+
+      <div class="form-grid two-col">
+        <div class="form-field">
+          <label>Name</label>
+          <input [(ngModel)]="selected.name" />
+        </div>
+
+        <div class="form-field">
+          <label>Customer Type</label>
+          <select [(ngModel)]="selected.customerType">
+            <option value="INDIVIDUAL">INDIVIDUAL</option>
+            <option value="BUSINESS">BUSINESS</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label>Mobile</label>
+          <input [(ngModel)]="selected.mobile" />
+        </div>
+
+        <div class="form-field">
+          <label>Email</label>
+          <input [(ngModel)]="selected.email" />
+        </div>
+
+        <div class="form-field">
+          <label>City</label>
+          <input [(ngModel)]="selected.city" />
+        </div>
+
+        <div class="form-field">
+          <label>Postal Code</label>
+          <input [(ngModel)]="selected.postalCode" />
+        </div>
+
+        <div class="form-field full">
+          <label>Address</label>
+          <textarea [(ngModel)]="selected.address"></textarea>
+        </div>
+
+        <div class="form-field">
+          <label>Credit Allowed</label>
+          <select [(ngModel)]="selected.creditAllowed">
+            <option [ngValue]="true">Yes</option>
+            <option [ngValue]="false">No</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label>Credit Limit</label>
+          <input type="number" [(ngModel)]="selected.creditLimit" />
+        </div>
+
+        <div class="form-field">
+          <label>Status</label>
+          <select [(ngModel)]="selected.status">
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="INACTIVE">INACTIVE</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-primary" (click)="save()">Save</button>
+        <button
+          class="btn-delete"
+          *ngIf="selected.customerId"
+          (click)="delete(selected)"
+        >
+          Delete
+        </button>
+        <button class="btn-secondary" (click)="reset()">Reset</button>
+        <button class="btn-light" (click)="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

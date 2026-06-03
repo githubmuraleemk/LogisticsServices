@@ -1,0 +1,313 @@
+/* PAGE */
+
+.delivery-container {
+  padding: 30px 40px;
+  background: #f4f6fb;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* HEADER */
+
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.header-section h2 {
+  margin: 0;
+  font-size: 34px;
+  color: #172b4d;
+  font-weight: 700;
+}
+
+.header-section p {
+  margin-top: 8px;
+  color: #6b778c;
+  font-size: 15px;
+}
+
+/* ROWS PER PAGE */
+
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.top-controls label {
+  font-weight: 600;
+  color: #172b4d;
+}
+
+.top-controls select {
+  padding: 10px 14px;
+  border: 1px solid #dfe1e6;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+}
+
+/* SEARCH PANEL */
+
+.search-panel {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.search-panel input {
+  padding: 14px 16px;
+  border: 1px solid #dfe1e6;
+  border-radius: 12px;
+  font-size: 15px;
+  outline: none;
+  background: #fff;
+  transition: 0.2s;
+}
+
+.search-panel input:focus {
+  border-color: #2f6fed;
+  box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.12);
+}
+
+/* LOADING */
+
+.loading-section {
+  text-align: center;
+  padding: 30px;
+  color: #2f6fed;
+  font-size: 16px;
+}
+
+/* TABLE */
+
+.table-wrapper {
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.parcel-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.parcel-table thead {
+  background: #172b4d;
+  color: white;
+}
+
+.parcel-table th {
+  padding: 22px 18px;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.parcel-table td {
+  padding: 20px 18px;
+  border-bottom: 1px solid #edf2f7;
+  font-size: 15px;
+  color: #344563;
+}
+
+.parcel-table tbody tr:hover {
+  background: #f8fbff;
+}
+
+.tracking-number {
+  font-weight: 700;
+  color: #2f6fed;
+}
+
+/* ACTION BUTTONS */
+
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.view-btn,
+.deliver-btn,
+.close-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+.view-btn {
+  background: #2f6fed;
+  color: white;
+}
+
+.view-btn:hover {
+  background: #1e57c7;
+}
+
+.deliver-btn {
+  background: #22c55e;
+  color: white;
+}
+
+.deliver-btn:hover {
+  background: #16a34a;
+}
+
+.close-btn {
+  background: #6b7280;
+  color: white;
+}
+
+.close-btn:hover {
+  background: #4b5563;
+}
+
+/* EMPTY */
+
+.empty-state {
+  margin-top: 40px;
+  text-align: center;
+  color: #6b778c;
+  font-size: 17px;
+}
+
+/* PAGINATION */
+
+.pagination {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.pagination button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: #e9edf5;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+.pagination button.active {
+  background: #2f6fed;
+  color: white;
+}
+
+.pagination button:hover {
+  background: #d0daf7;
+}
+
+/* MODAL */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-container {
+  width: 760px;
+  max-width: 95%;
+  background: white;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: #172b4d;
+}
+
+.close-icon {
+  border: none;
+  background: none;
+  font-size: 30px;
+  cursor: pointer;
+  color: #6b7280;
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.modal-grid label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #172b4d;
+}
+
+.modal-grid input,
+.modal-grid textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dfe1e6;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.full-width {
+  grid-column: span 2;
+}
+
+.modal-actions {
+  margin-top: 28px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+  .search-panel {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .header-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .search-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: span 1;
+  }
+}

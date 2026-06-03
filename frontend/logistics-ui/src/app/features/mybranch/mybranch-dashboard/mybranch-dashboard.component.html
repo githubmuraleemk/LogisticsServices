@@ -1,0 +1,79 @@
+<div class="page-container">
+  <div class="header-section">
+    <h2 class="page-title">🏢 My Branch Operations</h2>
+    <p class="page-subtitle">
+      Manage booking, dispatch, arrival and delivery workflows
+    </p>
+  </div>
+
+  <div class="card-grid">
+    <!-- Booked -->
+    <div class="dashboard-card booked" routerLink="/my-branch/booked">
+      <div class="icon-circle booked-icon">📦</div>
+
+      <div class="card-content">
+        <h3>Booked Parcels</h3>
+        <p class="count">{{ bookedCount }}</p>
+        <span>Ready for dispatch</span>
+      </div>
+    </div>
+
+    <!-- Arrived -->
+    <div class="dashboard-card arrived" routerLink="/my-branch/arrived">
+      <div class="icon-circle arrived-icon">📥</div>
+
+      <div class="card-content">
+        <h3>Arrived Parcels</h3>
+        <p class="count">{{ arrivedCount }}</p>
+        <span>Ready for pickup / delivery</span>
+      </div>
+    </div>
+
+    <!-- Shift -->
+    <div class="dashboard-card shift" routerLink="/my-branch/shift">
+      <div class="icon-circle shift-icon">🚚</div>
+
+      <div class="card-content">
+        <h3>Shift To Regional</h3>
+        <p class="count">{{ shiftCount }}</p>
+        <span>Load parcels to regional vehicle</span>
+      </div>
+    </div>
+
+    <!-- Ready -->
+    <div
+      class="dashboard-card ready"
+      routerLink="/my-branch/ready-for-delivery"
+    >
+      <div class="icon-circle ready-icon">📍</div>
+
+      <div class="card-content">
+        <h3>Ready For Delivery</h3>
+        <p class="count">{{ readyForDeliveryCount }}</p>
+        <span>Parcels at branch</span>
+      </div>
+    </div>
+
+    <!-- Out For Delivery -->
+    <div class="dashboard-card out" routerLink="/my-branch/out-for-delivery">
+      <div class="icon-circle out-icon">🚛</div>
+
+      <div class="card-content">
+        <h3>Out For Delivery</h3>
+        <p class="count">{{ outForDeliveryCount }}</p>
+        <span>Load into local vehicle</span>
+      </div>
+    </div>
+
+    <!-- Door Delivery -->
+    <div class="dashboard-card door" routerLink="/my-branch/door-delivery">
+      <div class="icon-circle door-icon">🏠</div>
+
+      <div class="card-content">
+        <h3>Door Delivery Status</h3>
+        <p class="count">{{ doorDeliveryCount }}</p>
+        <span>Track dispatched parcels</span>
+      </div>
+    </div>
+  </div>
+</div>

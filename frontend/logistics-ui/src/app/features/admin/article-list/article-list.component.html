@@ -1,0 +1,89 @@
+<div class="page-container">
+  <h2 class="page-title">📦 Article Management</h2>
+
+  <!-- 🔍 Search + Add -->
+  <div class="card search-card">
+    <div class="search-row">
+      <input
+        placeholder="Search by name"
+        [(ngModel)]="search.name"
+        (input)="applyFilter()"
+      />
+
+      <input
+        placeholder="Search by description"
+        [(ngModel)]="search.description"
+        (input)="applyFilter()"
+      />
+
+      <button class="btn-primary add-btn" (click)="addNew()">
+        + Add Article
+      </button>
+    </div>
+  </div>
+
+  <!-- 📋 Table -->
+  <div class="card table-card">
+    <div *ngIf="loading" class="loader">Loading...</div>
+
+    <table class="data-table" *ngIf="!loading">
+      <thead>
+        <tr>
+          <th style="width: 80px">ID</th>
+          <th>Article Name</th>
+          <th>Description</th>
+          <th style="width: 160px">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let a of filteredArticles">
+          <td>{{ a.articleId }}</td>
+          <td>{{ a.articleName }}</td>
+          <td>{{ a.description }}</td>
+          <td class="actions">
+            <button class="btn-edit" (click)="edit(a)">Edit</button>
+            <button class="btn-delete" (click)="delete(a)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ✅ MODAL -->
+  <div class="modal-backdrop" *ngIf="editMode">
+    <div class="modal-card">
+      <h3>
+        {{ selectedArticle.articleId ? "✏️ Edit Article" : "➕ Add Article" }}
+      </h3>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Article Name</label>
+          <input [(ngModel)]="selectedArticle.articleName" />
+        </div>
+
+        <div class="form-field">
+          <label>Description</label>
+          <textarea
+            rows="2"
+            [(ngModel)]="selectedArticle.description"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-primary" (click)="save()">Save</button>
+        <button
+          class="btn-delete"
+          *ngIf="selectedArticle.articleId"
+          (click)="deleteFromEdit()"
+        >
+          Delete
+        </button>
+        <button class="btn-secondary" (click)="reset()">Reset</button>
+        <button class="btn-light" (click)="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,125 @@
+<div class="detail-container" *ngIf="parcel">
+  <!-- Header -->
+
+  <div class="header-section">
+    <div>
+      <h2>📦 Parcel Details</h2>
+    </div>
+
+    <div class="tracking-badge">
+      {{ parcel.trackingNumber }}
+    </div>
+  </div>
+
+  <!-- Card -->
+
+  <div class="detail-card">
+    <div class="detail-grid">
+      <!-- Row 1 -->
+
+      <div class="form-group">
+        <label>Tracking Number</label>
+        <input [value]="parcel.trackingNumber" disabled />
+      </div>
+
+      <div class="form-group">
+        <label>Customer</label>
+        <input [value]="parcel.customerName" disabled />
+      </div>
+
+      <div class="form-group">
+        <label>Contact Number</label>
+        <input [value]="parcel.contactNumber" disabled />
+      </div>
+
+      <div class="form-group">
+        <label>Booking Date</label>
+        <input
+          [value]="parcel.bookingDate | date: 'dd-MM-yyyy hh:mm a'"
+          disabled
+        />
+      </div>
+
+      <!-- Row 2 -->
+
+      <div class="form-group">
+        <label>Booking Branch</label>
+        <input [value]="parcel.bookingBranchName" disabled />
+      </div>
+
+      <div class="form-group">
+        <label>Booking Regional</label>
+        <input [value]="parcel.bookingRegionalName" disabled />
+      </div>
+
+      <div class="form-group">
+        <label>Destination Region</label>
+        <input [value]="parcel.destinationRegionName" disabled />
+      </div>
+
+      <div class="form-group">
+        <label>Destination Branch</label>
+        <input [value]="parcel.destinationBranchName" disabled />
+      </div>
+
+      <!-- Row 3 -->
+
+      <div class="form-group">
+        <label>Article</label>
+        <input [value]="parcel.articleName" disabled />
+      </div>
+
+      <div class="form-group">
+        <label>Quantity</label>
+        <input [value]="parcel.quantity" disabled />
+      </div>
+
+      <div class="form-group">
+        <label>Weight</label>
+        <input [value]="parcel.weight + ' Kg'" disabled />
+      </div>
+
+      <div class="form-group">
+        <label>Payment Mode</label>
+        <input [value]="parcel.paymentMode" disabled />
+      </div>
+
+      <!-- Row 4 -->
+
+      <div class="form-group">
+        <label>Delivery Type</label>
+        <input [value]="parcel.deliveryType" disabled />
+      </div>
+
+      <div class="form-group">
+        <label>Status</label>
+        <input [value]="parcel.statusName" disabled />
+      </div>
+
+      <div class="form-group">
+        <label>Payment Status</label>
+        <input [value]="parcel.paymentStatus" disabled />
+      </div>
+
+      <div class="form-group empty-box"></div>
+
+      <!-- Row 5 -->
+
+      <div class="form-group full-width">
+        <label>Destination Address</label>
+
+        <textarea
+          rows="2"
+          [value]="parcel.destinationAddress"
+          disabled
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+
+    <div class="button-panel">
+      <button class="close-btn" (click)="close()">Close</button>
+    </div>
+  </div>
+</div>

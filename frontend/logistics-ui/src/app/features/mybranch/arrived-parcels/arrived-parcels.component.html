@@ -1,0 +1,117 @@
+<div class="container">
+  <div class="header-section">
+    <h2>📦 Arrived Parcels</h2>
+
+    <div class="top-controls">
+      <label>Rows Per Page:</label>
+
+      <select [(ngModel)]="rowsPerPage" (change)="onRowsPerPageChange()">
+        <option [ngValue]="5">5</option>
+        <option [ngValue]="10">10</option>
+        <option [ngValue]="20">20</option>
+        <option [ngValue]="50">50</option>
+        <option [ngValue]="'All'">All</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Search -->
+
+  <div class="search-panel">
+    <input
+      type="text"
+      placeholder="Tracking ID"
+      [(ngModel)]="trackingNumber"
+      (input)="applyFilters()"
+    />
+
+    <input type="date" [(ngModel)]="bookingDate" (change)="applyFilters()" />
+
+    <input
+      type="text"
+      placeholder="From Region"
+      [(ngModel)]="fromRegion"
+      (input)="applyFilters()"
+    />
+
+    <input
+      type="text"
+      placeholder="From Branch"
+      [(ngModel)]="fromBranch"
+      (input)="applyFilters()"
+    />
+
+    <input
+      type="text"
+      placeholder="Contact Number"
+      [(ngModel)]="contactNumber"
+      (input)="applyFilters()"
+    />
+  </div>
+
+  <!-- Table -->
+
+  <table class="parcel-table">
+    <thead>
+      <tr>
+        <th>
+          <input type="checkbox" (change)="toggleMarkAll($event)" />
+        </th>
+
+        <th>Tracking ID</th>
+        <th>Booking Date</th>
+        <th>From Region</th>
+        <th>From Branch</th>
+        <th>Contact Number</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let parcel of paginatedParcels">
+        <td>
+          <input
+            type="checkbox"
+            [checked]="selectedTrackingNumbers.includes(parcel.trackingNumber)"
+            (change)="toggleParcel(parcel.trackingNumber, $event)"
+          />
+        </td>
+
+        <td>{{ parcel.trackingNumber }}</td>
+
+        <td>
+          {{ parcel.bookingDate | date: "dd-MM-yyyy" }}
+        </td>
+
+        <td>
+          {{ regionalMap[parcel.bookingRegionalId] }}
+        </td>
+
+        <td>
+          {{ branchMap[parcel.bookingBranchId] }}
+        </td>
+
+        <td>
+          {{ parcel.contactNumber }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Pagination -->
+
+  <div class="pagination" *ngIf="rowsPerPage !== 'All'">
+    <button
+      *ngFor="let page of pages"
+      (click)="onPageChange(page)"
+      [class.active]="currentPage === page"
+    >
+      {{ page }}
+    </button>
+  </div>
+
+  <!-- Action -->
+
+  <div class="action-panel">
+    <button class="arrive-btn" (click)="markArrived()">Mark Arrived</button>
+  </div>
+</div>

@@ -1,0 +1,122 @@
+<div class="booking-container">
+  <!-- 👤 Customer -->
+  <div class="card compact">
+    <h3>👤 Customer</h3>
+
+    <div class="grid-4">
+      <input [value]="customer?.name" disabled />
+      <input [value]="customer?.mobile" disabled />
+      <input [value]="customer?.city" disabled />
+      <input [value]="customer?.status" disabled />
+    </div>
+  </div>
+
+  <!-- 📦 Shipment -->
+  <div class="card compact">
+    <h3>📦 Shipment</h3>
+
+    <div class="grid-4">
+      <!-- Region -->
+      <div class="form-field">
+        <label>Region</label>
+        <select
+          [(ngModel)]="booking.destinationRegionId"
+          (change)="loadBranches(); calculateAmount()"
+        >
+          <option value="">Select</option>
+          <option *ngFor="let r of regions" [ngValue]="r.regionalId">
+            {{ r.regionalCode }} - {{ r.regionalName }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Branch -->
+      <div class="form-field">
+        <label>Branch</label>
+        <select [(ngModel)]="booking.destinationBranchId">
+          <option value="">Select</option>
+          <option *ngFor="let b of destBranches" [ngValue]="b.branchId">
+            {{ b.branchCode }} - {{ b.branchName }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Article -->
+      <div class="form-field">
+        <label>Article</label>
+        <select [(ngModel)]="booking.articleId" (change)="calculateAmount()">
+          <option value="">Select</option>
+          <option *ngFor="let a of articles" [ngValue]="a.articleId">
+            {{ a.articleName }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Delivery -->
+      <div class="form-field">
+        <label>Delivery</label>
+        <select [(ngModel)]="booking.deliveryType">
+          <option value="DOOR_DELIVERY">Door</option>
+          <option value="PICKUP">Pickup</option>
+        </select>
+      </div>
+
+      <!-- Quantity -->
+      <div class="form-field">
+        <label>Qty</label>
+        <input
+          type="number"
+          [(ngModel)]="booking.quantity"
+          (input)="calculateAmount()"
+        />
+      </div>
+
+      <!-- Weight -->
+      <div class="form-field">
+        <label>Weight (kg)</label>
+        <input
+          type="number"
+          [(ngModel)]="booking.weight"
+          (input)="calculateAmount()"
+        />
+      </div>
+
+      <!-- Contact -->
+      <div class="form-field">
+        <label>Contact</label>
+        <input [(ngModel)]="booking.contactNumber" />
+      </div>
+
+      <!-- Payment -->
+      <div class="form-field">
+        <label>Payment</label>
+        <select [(ngModel)]="booking.paymentMode">
+          <option value="CASH">Cash</option>
+          <option value="ONLINE">Online</option>
+          <option value="CREDIT">Credit</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Address -->
+    <div class="form-field full-width">
+      <label>Destination Address</label>
+      <textarea [(ngModel)]="booking.destinationAddress"></textarea>
+    </div>
+
+    <!-- 💳 Payment Summary -->
+    <div class="card summary compact">
+      <div class="summary-grid">
+        <div>Base: ₹ {{ baseAmount || 0 | number: "1.2-2" }}</div>
+        <div>Tax: ₹ {{ taxAmount || 0 | number: "1.2-2" }}</div>
+        <div class="total">
+          Total: ₹ {{ estimatedAmount || 0 | number: "1.2-2" }}
+        </div>
+      </div>
+
+      <button class="btn-primary full-width" (click)="submit()">
+        🚀 Book Parcel
+      </button>
+    </div>
+  </div>
+</div>

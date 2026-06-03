@@ -1,0 +1,86 @@
+<div class="container">
+  <!-- Header -->
+
+  <div class="header-section">
+    <h2>📦 Regional Booked Parcels</h2>
+
+    <button class="arrived-btn" (click)="markArrived()">Mark Arrived</button>
+  </div>
+
+  <!-- Search Panel -->
+
+  <div class="search-panel">
+    <input
+      type="text"
+      placeholder="Search Tracking No"
+      [(ngModel)]="trackingNumber"
+      (input)="applyFilters()"
+    />
+
+    <input
+      type="text"
+      placeholder="Search From Branch"
+      [(ngModel)]="fromBranch"
+      (input)="applyFilters()"
+    />
+
+    <input type="date" [(ngModel)]="bookingDate" (change)="applyFilters()" />
+
+    <input
+      type="text"
+      placeholder="Search Status"
+      [(ngModel)]="status"
+      (input)="applyFilters()"
+    />
+  </div>
+
+  <!-- Table -->
+
+  <table class="parcel-table">
+    <thead>
+      <tr>
+        <th>
+          <input type="checkbox" (change)="toggleMarkAll($event)" />
+        </th>
+
+        <th>Tracking No</th>
+
+        <th>From Branch</th>
+
+        <th>Booking Date</th>
+
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let parcel of filteredParcels">
+        <td>
+          <input
+            type="checkbox"
+            [checked]="selectedTrackingNumbers.includes(parcel.trackingNumber)"
+            (change)="toggleParcel(parcel.trackingNumber, $event)"
+          />
+        </td>
+
+        <td>
+          {{ parcel.trackingNumber }}
+        </td>
+
+        <td>
+          {{ getBranchName(parcel.bookingBranchId) }}
+        </td>
+
+        <td>
+          {{ parcel.bookingDate | date: "dd-MM-yyyy" }}
+        </td>
+
+        <td>
+          <span class="status-badge">
+            {{ parcel.statusName }}
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

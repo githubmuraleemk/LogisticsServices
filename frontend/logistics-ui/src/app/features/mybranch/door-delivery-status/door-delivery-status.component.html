@@ -1,0 +1,161 @@
+<div class="delivery-container">
+  <!-- HEADER -->
+
+  <div class="page-header">
+    <div>
+      <h2>🚚 Door Delivery Status</h2>
+      <p>Door delivery parcels currently in transit</p>
+    </div>
+
+    <div class="rows-selector">
+      <label>Rows:</label>
+
+      <select [(ngModel)]="rowsPerPage" (change)="applyFilters()">
+        <option [value]="5">5</option>
+        <option [value]="10">10</option>
+        <option [value]="20">20</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+
+  <div class="search-container">
+    <input
+      type="text"
+      placeholder="Tracking ID"
+      [(ngModel)]="trackingId"
+      (input)="applyFilters()"
+    />
+
+    <input type="date" [(ngModel)]="bookingDate" (change)="applyFilters()" />
+
+    <input
+      type="text"
+      placeholder="From Region"
+      [(ngModel)]="fromRegion"
+      (input)="applyFilters()"
+    />
+
+    <input
+      type="text"
+      placeholder="From Branch"
+      [(ngModel)]="fromBranch"
+      (input)="applyFilters()"
+    />
+
+    <input
+      type="text"
+      placeholder="Contact Number"
+      [(ngModel)]="contactNumber"
+      (input)="applyFilters()"
+    />
+  </div>
+
+  <!-- ACTION BAR -->
+
+  <div class="action-bar">
+    <button class="bulk-deliver-btn" (click)="markDeliveredBulk()">
+      Mark Delivered
+    </button>
+  </div>
+
+  <!-- SUCCESS -->
+
+  <div class="success-message" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <!-- ERROR -->
+
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- LOADING -->
+
+  <div class="loading-section" *ngIf="loading">Loading parcels...</div>
+
+  <!-- TABLE -->
+
+  <div class="table-wrapper" *ngIf="!loading && paginatedParcels.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>
+            <input
+              type="checkbox"
+              [(ngModel)]="selectAll"
+              (change)="toggleSelectAll()"
+            />
+          </th>
+
+          <th>Tracking ID</th>
+          <th>Booking Date</th>
+          <th>From Region</th>
+          <th>From Branch</th>
+          <th>Contact</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let parcel of paginatedParcels">
+          <td>
+            <input type="checkbox" [(ngModel)]="parcel.selected" />
+          </td>
+
+          <td class="tracking-number">
+            {{ parcel.trackingNumber }}
+          </td>
+
+          <td>
+            {{ parcel.bookingDate | date: "dd-MM-yyyy" }}
+          </td>
+
+          <td>
+            {{ getRegionName(parcel.bookingRegionalId) }}
+          </td>
+
+          <td>
+            {{ getBranchName(parcel.bookingBranchId) }}
+          </td>
+
+          <td>
+            {{ parcel.contactNumber }}
+          </td>
+
+          <td class="actions">
+            <button class="details-btn" (click)="openDetails(parcel)">
+              View Details
+            </button>
+
+            <button class="deliver-btn" (click)="markDeliveredSingle(parcel)">
+              Mark Delivered
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- EMPTY -->
+
+  <div class="empty-state" *ngIf="!loading && filteredParcels.length === 0">
+    No parcels found
+  </div>
+
+  <!-- PAGINATION -->
+
+  <div class="pagination" *ngIf="filteredParcels.length > 0">
+    <button (click)="changePage(page - 1)" [disabled]="page === 1">Prev</button>
+
+    <button class="active">
+      {{ page }}
+    </button>
+
+    <button (click)="changePage(page + 1)" [disabled]="page === totalPages">
+      Next
+    </button>
+  </div>
+</div>

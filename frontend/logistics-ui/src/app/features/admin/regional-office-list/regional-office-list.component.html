@@ -1,0 +1,110 @@
+<div class="list-container">
+  <!-- ===================== -->
+  <!-- 📋 LIST VIEW -->
+  <!-- ===================== -->
+  <div *ngIf="!editMode">
+    <h2>🏢 Regional Offices</h2>
+
+    <!-- 🔍 Search -->
+    <div class="search-bar">
+      <input
+        placeholder="Code"
+        [(ngModel)]="search.code"
+        (input)="applyFilter()"
+      />
+      <input
+        placeholder="Name"
+        [(ngModel)]="search.name"
+        (input)="applyFilter()"
+      />
+      <input
+        placeholder="City"
+        [(ngModel)]="search.city"
+        (input)="applyFilter()"
+      />
+    </div>
+
+    <!-- 🔄 Loader -->
+    <div class="loader" *ngIf="loading"></div>
+
+    <!-- 📋 Table -->
+    <table *ngIf="!loading">
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Name</th>
+          <th>City</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let r of filteredRegions">
+          <td>{{ r.regionalCode }}</td>
+          <td>{{ r.regionalName }}</td>
+          <td>{{ r.city }}</td>
+          <td>{{ r.status }}</td>
+
+          <td>
+            <button class="btn-edit" (click)="edit(r)">Edit</button>
+            <button class="btn-delete" (click)="delete(r)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===================== -->
+  <!-- 📝 EDIT VIEW -->
+  <!-- ===================== -->
+  <div *ngIf="editMode" class="edit-wrapper">
+    <div class="edit-card">
+      <h2>✏️ Edit Regional Office</h2>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Regional Code</label>
+          <input [(ngModel)]="selectedRegion.regionalCode" />
+        </div>
+
+        <div class="form-field">
+          <label>Regional Name</label>
+          <input [(ngModel)]="selectedRegion.regionalName" />
+        </div>
+
+        <div class="form-field">
+          <label>City</label>
+          <input [(ngModel)]="selectedRegion.city" />
+        </div>
+
+        <div class="form-field">
+          <label>State</label>
+          <input [(ngModel)]="selectedRegion.state" />
+        </div>
+
+        <div class="form-field">
+          <label>Postal Code</label>
+          <input [(ngModel)]="selectedRegion.postalCode" />
+        </div>
+
+        <div class="form-field">
+          <label>Phone</label>
+          <input [(ngModel)]="selectedRegion.phone" />
+        </div>
+
+        <div class="form-field full-width">
+          <label>Address</label>
+          <textarea [(ngModel)]="selectedRegion.address"></textarea>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn-primary" (click)="update()">Update</button>
+        <button class="btn-danger" (click)="deleteFromEdit()">Delete</button>
+        <button class="btn-secondary" (click)="reset()">Reset</button>
+        <button class="btn-cancel" (click)="cancel()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

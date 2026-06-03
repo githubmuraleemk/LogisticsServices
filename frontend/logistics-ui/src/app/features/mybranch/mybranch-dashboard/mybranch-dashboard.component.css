@@ -1,0 +1,149 @@
+/* PAGE */
+
+.page-container {
+  padding: 35px;
+  background: #f7f9fc;
+  min-height: 100vh;
+}
+
+/* HEADER */
+
+.header-section {
+  margin-bottom: 20px;
+}
+
+.page-title {
+  font-size: 38px;
+  font-weight: 350;
+  color: #1f2a44;
+  margin-bottom: 6px;
+}
+
+.page-subtitle {
+  color: #6b7280;
+  font-size: 15px;
+}
+
+/* GRID */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+/* CARD */
+
+.dashboard-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 28px;
+
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  cursor: pointer;
+  transition: 0.28s ease;
+
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+
+  border: 1px solid #eef2f7;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.1);
+}
+
+/* ICON */
+
+.icon-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 34px;
+  flex-shrink: 0;
+}
+
+/* CONTENT */
+
+.card-content {
+  flex: 1;
+}
+
+.card-content h3 {
+  margin: 0;
+  color: #22375c;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.count {
+  margin: 8px 0 5px;
+  font-size: 34px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.card-content span {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* CARD ACCENT BORDER */
+
+.dashboard-card.booked {
+  border-left: 6px solid #5b7cfa;
+}
+
+.dashboard-card.arrived {
+  border-left: 6px solid #34d399;
+}
+
+.dashboard-card.shift {
+  border-left: 6px solid #f59e0b;
+}
+
+.dashboard-card.ready {
+  border-left: 6px solid #06b6d4;
+}
+
+.dashboard-card.out {
+  border-left: 6px solid #8b5cf6;
+}
+
+.dashboard-card.door {
+  border-left: 6px solid #ef4444;
+}
+
+/* ICON COLORS */
+
+.booked-icon {
+  background: #eef2ff;
+}
+
+.arrived-icon {
+  background: #ecfdf5;
+}
+
+.shift-icon {
+  background: #fff7ed;
+}
+
+.ready-icon {
+  background: #ecfeff;
+}
+
+.out-icon {
+  background: #f3e8ff;
+}
+
+.door-icon {
+  background: #fef2f2;
+}

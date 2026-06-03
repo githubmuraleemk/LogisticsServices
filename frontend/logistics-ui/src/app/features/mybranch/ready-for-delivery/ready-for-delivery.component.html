@@ -1,0 +1,136 @@
+<div class="delivery-container">
+  <!-- HEADER -->
+
+  <div class="header-section">
+    <div>
+      <h2>🚚 Ready For Delivery</h2>
+      <p>Parcels arrived at destination branch</p>
+    </div>
+
+    <div class="top-controls">
+      <label>Rows Per Page:</label>
+
+      <select [(ngModel)]="rowsPerPage" (change)="onRowsPerPageChange()">
+        <option [ngValue]="5">5</option>
+        <option [ngValue]="10">10</option>
+        <option [ngValue]="20">20</option>
+        <option [ngValue]="50">50</option>
+        <option [ngValue]="'All'">All</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- SEARCH PANEL -->
+
+  <div class="search-panel">
+    <input
+      type="text"
+      placeholder="Tracking ID"
+      [(ngModel)]="trackingNumber"
+      (input)="applyFilters()"
+    />
+
+    <input type="date" [(ngModel)]="bookingDate" (change)="applyFilters()" />
+
+    <input
+      type="text"
+      placeholder="From Region"
+      [(ngModel)]="fromRegion"
+      (input)="applyFilters()"
+    />
+
+    <input
+      type="text"
+      placeholder="From Branch"
+      [(ngModel)]="fromBranch"
+      (input)="applyFilters()"
+    />
+
+    <input
+      type="text"
+      placeholder="Contact Number"
+      [(ngModel)]="contactNumber"
+      (input)="applyFilters()"
+    />
+  </div>
+
+  <!-- LOADING -->
+
+  <div class="loading-section" *ngIf="loading">Loading parcels...</div>
+
+  <!-- TABLE -->
+
+  <div class="table-wrapper" *ngIf="!loading && paginatedParcels.length > 0">
+    <table class="parcel-table">
+      <thead>
+        <tr>
+          <th>Tracking ID</th>
+          <th>Booking Date</th>
+          <th>From Region</th>
+          <th>From Branch</th>
+          <th>Contact</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let parcel of paginatedParcels">
+          <td class="tracking-number">
+            {{ parcel.trackingNumber }}
+          </td>
+
+          <td>
+            {{ parcel.bookingDate | date: "dd-MM-yyyy" }}
+          </td>
+
+          <td>
+            {{ regionalMap[parcel.bookingRegionalId] }}
+          </td>
+
+          <td>
+            {{ branchMap[parcel.bookingBranchId] }}
+          </td>
+
+          <td>
+            {{ parcel.contactNumber }}
+          </td>
+
+          <td class="action-buttons">
+            <!-- Reusable Parcel Details -->
+            <button
+              class="view-btn"
+              [routerLink]="['/shared/parcel-details', parcel.parcelId]"
+            >
+              View Details ({{ parcel.parcelId }})
+            </button>
+
+            <button
+              class="deliver-btn"
+              (click)="markDelivered(parcel.trackingNumber)"
+            >
+              Mark Delivered
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- EMPTY STATE -->
+
+  <div class="empty-state" *ngIf="!loading && filteredParcels.length === 0">
+    No parcels ready for delivery
+  </div>
+
+  <!-- PAGINATION -->
+
+  <div class="pagination" *ngIf="rowsPerPage !== 'All' && pages.length > 1">
+    <button
+      *ngFor="let page of pages"
+      (click)="onPageChange(page)"
+      [class.active]="currentPage === page"
+    >
+      {{ page }}
+    </button>
+  </div>
+</div>

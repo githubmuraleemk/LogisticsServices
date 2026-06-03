@@ -1,0 +1,9 @@
+<div class="success-container" *ngIf="data">
+  <h2>✅ Booking Successful</h2>
+
+  <p><b>Tracking Number:</b> {{ data.trackingNumber }}</p>
+  <p><b>Parcel ID:</b> {{ data.parcelId }}</p>
+  <p><b>Total Amount:</b> ₹ {{ data.totalAmount }}</p>
+
+  <button routerLink="/customer-search">New Booking</button>
+</div>

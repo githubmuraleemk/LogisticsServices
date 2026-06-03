@@ -1,0 +1,233 @@
+<div class="list-container">
+  <!-- ===================================== -->
+  <!-- 📋 LIST VIEW -->
+  <!-- ===================================== -->
+  <div *ngIf="!editMode && !viewMode && !addMode">
+    <h2>👤 User Management</h2>
+
+    <!-- 🔍 Search -->
+    <div class="search-bar">
+      <input
+        placeholder="User ID"
+        [(ngModel)]="search.userId"
+        (input)="applyFilter()"
+      />
+
+      <input
+        placeholder="Username"
+        [(ngModel)]="search.username"
+        (input)="applyFilter()"
+      />
+
+      <select [(ngModel)]="search.status" (change)="applyFilter()">
+        <option value="">All Status</option>
+        <option value="ACTIVE">ACTIVE</option>
+        <option value="INACTIVE">INACTIVE</option>
+      </select>
+
+      <button class="btn-primary add-btn" (click)="openAdd()">
+        + Add User
+      </button>
+    </div>
+
+    <!-- 🔄 Loader -->
+    <div class="loader" *ngIf="loading"></div>
+
+    <!-- 📋 Table -->
+    <table *ngIf="!loading">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Role</th>
+          <th>Region</th>
+          <th>Branch</th>
+          <th>Status</th>
+          <th>Created</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let u of filtered">
+          <td>{{ u.userId }}</td>
+          <td>{{ u.username }}</td>
+          <td>{{ u.role?.roleName }}</td>
+          <td>{{ getRegionName(u.regionalId) }}</td>
+          <td>{{ getBranchName(u.branchId) }}</td>
+          <td>{{ u.status }}</td>
+          <td>{{ u.createdDate | date: "yyyy-MM-dd" }}</td>
+
+          <td>
+            <button class="btn-view" (click)="view(u)">View</button>
+
+            <button class="btn-edit" (click)="edit(u)">Edit</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===================================== -->
+  <!-- 👁️ VIEW / ✏️ EDIT / ➕ ADD -->
+  <!-- ===================================== -->
+  <div *ngIf="editMode || viewMode || addMode" class="edit-wrapper">
+    <div class="edit-card">
+      <h2>
+        {{
+          addMode
+            ? "➕ Add User"
+            : editMode
+              ? "✏️ Edit User"
+              : "👁️ User Details"
+        }}
+      </h2>
+
+      <div class="form-grid">
+        <!-- User ID -->
+        <div class="form-field">
+          <label>User ID</label>
+
+          <input [value]="selected?.userId" disabled />
+        </div>
+
+        <!-- Username -->
+        <div class="form-field">
+          <label>Username</label>
+
+          <input [(ngModel)]="selected.username" [readonly]="viewMode" />
+        </div>
+
+        <!-- Password -->
+        <div class="form-field" *ngIf="addMode">
+          <label>Password</label>
+
+          <input type="password" [(ngModel)]="selected.password" />
+        </div>
+
+        <!-- Role -->
+        <div class="form-field">
+          <label>Role</label>
+
+          <select [(ngModel)]="selected.role" [disabled]="viewMode">
+            <option [ngValue]="null">Select Role</option>
+
+            <option *ngFor="let r of roles" [ngValue]="r">
+              {{ r.roleName }}
+            </option>
+          </select>
+        </div>
+
+        <!-- Status -->
+        <div class="form-field">
+          <label>Status</label>
+
+          <select [(ngModel)]="selected.status" [disabled]="viewMode">
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="INACTIVE">INACTIVE</option>
+          </select>
+        </div>
+
+        <!-- Region -->
+        <!--
+        <div class="form-field">
+          <label>Region</label>
+
+          <input [(ngModel)]="selected.regionalId" [readonly]="viewMode" />
+        </div>
+
+        <div class="form-field">
+          <label>Region</label>
+
+          <select [(ngModel)]="selected.regionalId" [disabled]="viewMode">
+            <option value="">Select Region</option>
+
+            <option *ngFor="let r of regions" [value]="r.regionalId">
+              {{ r.regionalName }}
+            </option>
+          </select>
+        </div>
+        -->
+
+        <!-- Branch -->
+        <!--
+        <div class="form-field">
+          <label>Branch</label>
+
+          <input [(ngModel)]="selected.branchId" [readonly]="viewMode" />
+        </div>-->
+
+        <!-- Region -->
+        <div class="form-field">
+          <label>Region</label>
+
+          <select
+            [(ngModel)]="selected.regionalId"
+            [disabled]="viewMode"
+            (change)="onRegionChange()"
+          >
+            <option value="">Select Region</option>
+
+            <option *ngFor="let r of regions" [value]="r.regionalId">
+              {{ r.regionalName }}
+            </option>
+          </select>
+        </div>
+
+        <!-- Branch -->
+        <div class="form-field">
+          <label>Branch</label>
+
+          <select
+            [(ngModel)]="selected.branchId"
+            [disabled]="viewMode || !selected.regionalId"
+          >
+            <option value="">Select Branch</option>
+
+            <option *ngFor="let b of filteredBranches" [value]="b.branchId">
+              {{ b.branchName }}
+            </option>
+          </select>
+        </div>
+
+        <!-- Created -->
+        <div class="form-field full-width">
+          <label>Created Date</label>
+
+          <input
+            [value]="selected?.createdDate | date: 'yyyy-MM-dd HH:mm'"
+            disabled
+          />
+        </div>
+      </div>
+
+      <!-- ACTION BAR -->
+      <div class="action-bar">
+        <!-- ADD -->
+        <button *ngIf="addMode" class="btn-primary" (click)="save()">
+          Save
+        </button>
+
+        <button
+          *ngIf="editMode"
+          class="btn-danger"
+          (click)="delete(selected.userId)"
+        >
+          Delete
+        </button>
+
+        <!-- EDIT -->
+        <button *ngIf="editMode" class="btn-primary" (click)="save()">
+          Update
+        </button>
+
+        <button *ngIf="editMode" class="btn-secondary" (click)="reset()">
+          Reset
+        </button>
+
+        <!-- COMMON -->
+        <button class="btn-cancel" (click)="close()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

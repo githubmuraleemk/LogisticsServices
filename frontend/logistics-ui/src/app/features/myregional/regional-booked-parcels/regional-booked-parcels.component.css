@@ -1,0 +1,110 @@
+.container {
+  padding: 30px;
+}
+
+.header-section {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 25px;
+}
+
+.header-section h2 {
+  color: #1d2b44;
+
+  font-size: 32px;
+}
+
+.arrived-btn {
+  background: #22c55e;
+
+  color: white;
+
+  border: none;
+
+  padding: 12px 24px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  transition: 0.3s;
+}
+
+.arrived-btn:hover {
+  background: #16a34a;
+}
+
+.search-panel {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+  gap: 15px;
+
+  margin-bottom: 25px;
+}
+
+.search-panel input {
+  padding: 12px;
+
+  border-radius: 10px;
+
+  border: 1px solid #d1d5db;
+
+  font-size: 14px;
+}
+
+.parcel-table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  background: white;
+
+  border-radius: 14px;
+
+  overflow: hidden;
+
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.parcel-table thead {
+  background: #1d2b44;
+
+  color: white;
+}
+
+.parcel-table th,
+.parcel-table td {
+  padding: 18px;
+
+  text-align: left;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.parcel-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.status-badge {
+  background: #dbeafe;
+
+  color: #1e40af;
+
+  padding: 6px 12px;
+
+  border-radius: 20px;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}

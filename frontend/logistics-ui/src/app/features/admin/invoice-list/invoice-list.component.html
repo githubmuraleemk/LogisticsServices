@@ -1,0 +1,149 @@
+<div class="page-container">
+  <h2 class="page-title">🧾 Invoice Management</h2>
+
+  <!-- 🔍 Search -->
+  <div class="card search-card">
+    <div class="search-row enhanced">
+      <input
+        placeholder="Invoice ID"
+        [(ngModel)]="search.invoiceId"
+        (input)="applyFilter()"
+      />
+      <input
+        placeholder="Customer ID"
+        [(ngModel)]="search.customerId"
+        (input)="applyFilter()"
+      />
+
+      <select [(ngModel)]="search.status" (change)="applyFilter()">
+        <option value="">All Status</option>
+        <option value="PAID">PAID</option>
+        <option value="PENDING">PENDING</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- 📋 Table -->
+  <div class="card">
+    <div *ngIf="loading" class="loader">Loading...</div>
+
+    <table class="data-table" *ngIf="!loading">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Customer</th>
+          <th>Date</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Parcels</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let i of filtered">
+          <td>{{ i.invoiceId }}</td>
+          <td>{{ i.customerName }} ({{ i.customerId }})</td>
+          <td>{{ i.invoiceDate }}</td>
+          <td>₹ {{ i.totalAmount | number: "1.2-2" }}</td>
+          <td>{{ i.paymentStatus }}</td>
+
+          <!-- ✅ Improved parcel display -->
+          <td>
+            <div class="parcel-preview">
+              <span class="badge">{{ i.parcels?.length || 0 }}</span>
+              <small *ngIf="i.parcels?.length">
+                {{ i.parcels[0]?.trackingNumber }}
+              </small>
+            </div>
+          </td>
+
+          <td>
+            <button class="btn-edit" (click)="view(i)">View</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 👁️ VIEW MODAL -->
+  <div class="modal-backdrop" *ngIf="viewMode">
+    <div class="modal-card wide">
+      <h3>🧾 Invoice Details</h3>
+
+      <div class="form-grid two-col">
+        <div class="form-field">
+          <label>Invoice ID</label>
+          <input [value]="selected?.invoiceId" disabled />
+        </div>
+
+        <div class="form-field">
+          <label>Customer</label>
+          <input
+            [value]="selected?.customerName + ' (' + selected?.customerId + ')'"
+            disabled
+          />
+        </div>
+
+        <div class="form-field">
+          <label>Date</label>
+          <input [value]="selected?.invoiceDate" disabled />
+        </div>
+
+        <div class="form-field">
+          <label>Total</label>
+          <input
+            [value]="'₹ ' + (selected?.totalAmount | number: '1.2-2')"
+            disabled
+          />
+        </div>
+
+        <div class="form-field full">
+          <label>Status</label>
+          <input [value]="selected?.paymentStatus" disabled />
+        </div>
+      </div>
+
+      <!-- ✅ NEW: Parcel Details Table -->
+      <h4 class="section-title">📦 Parcel Details</h4>
+
+      <table class="data-table small" *ngIf="selected?.parcels?.length">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Tracking</th>
+            <th>Weight</th>
+            <th>From</th>
+            <th>To</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let p of selected?.parcels">
+            <td>{{ p.parcelId }}</td>
+            <td>{{ p.trackingNumber }}</td>
+            <td>{{ p.weight }}</td>
+            <!--<td>{{ p.fromCity ?? "-" }}</td>
+            <td>{{ p.toCity ?? "-" }}</td>
+            <td>{{ getCityName(p.fromCity) }}</td>
+            <td>{{ getCityName(p.toCity) }}</td>-->
+            <td>
+              <span class="tag from">{{ getCityName(p.fromCity) }}</span>
+            </td>
+            <td>
+              <span class="tag to">{{ getCityName(p.toCity) }}</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="!selected?.parcels?.length" class="empty">
+        No parcel details available
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-light" (click)="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

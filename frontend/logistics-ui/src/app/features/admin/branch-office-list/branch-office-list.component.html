@@ -1,0 +1,101 @@
+<div class="list-container">
+  <!-- 📋 LIST VIEW -->
+  <div *ngIf="!editMode">
+    <h2>🏬 Branch Offices</h2>
+
+    <!-- 🔍 Search -->
+    <div class="search-bar">
+      <input
+        placeholder="Code"
+        [(ngModel)]="search.code"
+        (input)="applyFilter()"
+      />
+      <input
+        placeholder="Name"
+        [(ngModel)]="search.name"
+        (input)="applyFilter()"
+      />
+      <input
+        placeholder="City"
+        [(ngModel)]="search.city"
+        (input)="applyFilter()"
+      />
+    </div>
+
+    <!-- Loader -->
+    <div class="loader" *ngIf="loading"></div>
+
+    <!-- Table -->
+    <table *ngIf="!loading">
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Name</th>
+          <th>City</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let b of filteredBranches">
+          <td>{{ b.branchCode }}</td>
+          <td>{{ b.branchName }}</td>
+          <td>{{ b.city }}</td>
+          <td>{{ b.status }}</td>
+
+          <td>
+            <button class="btn-edit" (click)="edit(b)">Edit</button>
+            <button class="btn-delete" (click)="delete(b)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ✏️ EDIT VIEW -->
+  <div *ngIf="editMode" class="edit-wrapper">
+    <div class="edit-card">
+      <h2>✏️ Edit Branch Office</h2>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Branch Code</label>
+          <input [(ngModel)]="selectedBranch.branchCode" />
+        </div>
+
+        <div class="form-field">
+          <label>Branch Name</label>
+          <input [(ngModel)]="selectedBranch.branchName" />
+        </div>
+
+        <div class="form-field">
+          <label>City</label>
+          <input [(ngModel)]="selectedBranch.city" />
+        </div>
+
+        <div class="form-field">
+          <label>Postal Code</label>
+          <input [(ngModel)]="selectedBranch.postalCode" />
+        </div>
+
+        <div class="form-field">
+          <label>Phone</label>
+          <input [(ngModel)]="selectedBranch.phone" />
+        </div>
+
+        <div class="form-field full-width">
+          <label>Address</label>
+          <textarea [(ngModel)]="selectedBranch.address"></textarea>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn-primary" (click)="update()">Update</button>
+        <button class="btn-danger" (click)="deleteFromEdit()">Delete</button>
+        <button class="btn-secondary" (click)="reset()">Reset</button>
+        <button class="btn-cancel" (click)="cancel()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

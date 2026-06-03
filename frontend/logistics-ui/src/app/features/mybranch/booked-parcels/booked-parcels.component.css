@@ -1,0 +1,92 @@
+.parcel-container {
+  padding: 30px;
+}
+
+/* Header */
+
+.parcel-container h2 {
+  margin-bottom: 25px;
+  color: #13254b;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+/* Search Panel */
+
+.search-panel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.search-panel input {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #d7dce5;
+  background: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: 0.25s;
+}
+
+.search-panel input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Table */
+
+.parcel-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.parcel-table thead {
+  background: #13254b;
+}
+
+.parcel-table th {
+  color: white;
+  padding: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.parcel-table td {
+  padding: 15px;
+  border-bottom: 1px solid #edf1f7;
+  text-align: center;
+  font-size: 14px;
+  color: #334155;
+}
+
+.parcel-table tbody tr {
+  transition: 0.2s;
+}
+
+.parcel-table tbody tr:hover {
+  background: #f8fbff;
+}
+
+/* Button */
+
+.view-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+.view-btn:hover {
+  background: #1d4ed8;
+}

@@ -1,0 +1,73 @@
+<div class="regional-container">
+  <!-- Header -->
+  <div class="header-section">
+    <h1>🌍 My Regional Operations</h1>
+    <p>Manage inter-region parcel movement and destination branch workflows</p>
+  </div>
+
+  <!-- Cards -->
+
+  <div class="card-grid">
+    <!-- Booked Parcels -->
+
+    <div class="regional-card booked" routerLink="/my-regional/booked-parcels">
+      <div class="card-icon-box">📦</div>
+
+      <div class="card-content">
+        <h3>Booked Parcels</h3>
+
+        <div class="count">{{ bookedCount || 0 }}</div>
+
+        <span>Parcels arrived from branches</span>
+      </div>
+    </div>
+
+    <!-- Shift Destination -->
+
+    <div
+      class="regional-card destination"
+      routerLink="/my-regional/shift-destination"
+    >
+      <div class="card-icon-box">🚚</div>
+
+      <div class="card-content">
+        <h3>Shift To Destination</h3>
+
+        <div class="count">{{ readyForDestinationCount || 0 }}</div>
+
+        <span>Dispatch to destination region</span>
+      </div>
+    </div>
+
+    <!-- Arrived Parcels -->
+
+    <div
+      class="regional-card arrived"
+      routerLink="/my-regional/arrived-parcels"
+    >
+      <div class="card-icon-box">🏢</div>
+
+      <div class="card-content">
+        <h3>Arrived Parcels</h3>
+
+        <div class="count">{{ arrivedCount || 0 }}</div>
+
+        <span>Parcels arrived at regional office</span>
+      </div>
+    </div>
+
+    <!-- Shift To Branch -->
+
+    <div class="regional-card branch" routerLink="/my-regional/shift-to-branch">
+      <div class="card-icon-box">🚛</div>
+
+      <div class="card-content">
+        <h3>Shift To Branch</h3>
+
+        <div class="count">{{ readyForBranchCount || 0 }}</div>
+
+        <span>Dispatch to destination branch</span>
+      </div>
+    </div>
+  </div>
+</div>

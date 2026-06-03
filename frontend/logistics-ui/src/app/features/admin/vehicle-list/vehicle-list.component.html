@@ -1,0 +1,112 @@
+<div class="page-container">
+  <h2 class="page-title">🚛 Vehicle Management</h2>
+
+  <!-- 🔍 SEARCH -->
+  <div class="card">
+    <div class="search-row">
+      <input
+        placeholder="Vehicle Number"
+        [(ngModel)]="search.vehicleNumber"
+        (input)="applyFilter()"
+      />
+
+      <input
+        placeholder="Vehicle Type"
+        [(ngModel)]="search.vehicleType"
+        (input)="applyFilter()"
+      />
+
+      <select [(ngModel)]="search.status" (change)="applyFilter()">
+        <option value="">All Status</option>
+        <option value="ACTIVE">ACTIVE</option>
+        <option value="INACTIVE">INACTIVE</option>
+      </select>
+
+      <button class="btn-primary add-btn" (click)="openAdd()">+ Add</button>
+    </div>
+  </div>
+
+  <!-- 📊 TABLE -->
+  <div class="card">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Vehicle No</th>
+          <th>Type</th>
+          <th>Capacity</th>
+          <th>Driver</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let v of filtered">
+          <td>{{ v.vehicleId }}</td>
+          <td>{{ v.vehicleNumber }}</td>
+          <td>{{ v.vehicleType }}</td>
+          <td>{{ v.capacity }}</td>
+          <td>{{ getDriverName(v.driverId) }}</td>
+          <td>{{ v.status }}</td>
+          <td class="actions">
+            <button class="btn-edit" (click)="openEdit(v)">Edit</button>
+            <button class="btn-delete" (click)="delete(v.vehicleId!)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 🧾 MODAL -->
+  <div class="modal-backdrop" *ngIf="showModal">
+    <div class="modal-card">
+      <h3>{{ editMode ? "Edit Vehicle" : "Add Vehicle" }}</h3>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Vehicle Number</label>
+          <input [(ngModel)]="form.vehicleNumber" />
+        </div>
+
+        <div class="form-field">
+          <label>Vehicle Type</label>
+          <input [(ngModel)]="form.vehicleType" />
+        </div>
+
+        <div class="form-field">
+          <label>Capacity</label>
+          <input type="number" [(ngModel)]="form.capacity" />
+        </div>
+
+        <div class="form-field">
+          <label>Status</label>
+          <select [(ngModel)]="form.status">
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="INACTIVE">INACTIVE</option>
+          </select>
+        </div>
+
+        <!-- 🔥 DRIVER DROPDOWN -->
+        <div class="form-field full">
+          <label>Assign Driver</label>
+          <select [(ngModel)]="form.driverId">
+            <option [ngValue]="undefined">-- Select Driver --</option>
+            <option *ngFor="let d of drivers" [ngValue]="d.driverId">
+              {{ d.name }} ({{ d.mobile }})
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-primary" (click)="save()">Save</button>
+        <button class="btn-delete" *ngIf="editMode">Delete</button>
+        <button class="btn-secondary" (click)="reset()">Reset</button>
+        <button class="btn-light" (click)="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

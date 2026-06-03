@@ -1,0 +1,162 @@
+.detail-container {
+  padding: 22px;
+  background: #f4f7fb;
+  min-height: 100%;
+}
+
+/* Header */
+
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.header-section h2 {
+  margin: 0;
+  color: #1d2b44;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+/* Badge */
+
+.tracking-badge {
+  background: #eef4ff;
+  color: #1d72f3;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid #d7e4ff;
+}
+
+/* Card */
+
+.detail-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* Grid */
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px 18px;
+}
+
+/* Form */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #42526e;
+}
+
+/* Controls */
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d9e2ec;
+  border-radius: 10px;
+  background: #eef2f7;
+  color: #4b5563;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.form-group input {
+  height: 42px;
+}
+
+.form-group textarea {
+  resize: none;
+  min-height: 60px;
+}
+
+/* Disabled */
+
+.form-group input:disabled,
+.form-group textarea:disabled {
+  cursor: default;
+}
+
+/* Full Width */
+
+.full-width {
+  grid-column: span 4;
+}
+
+.empty-box {
+  visibility: hidden;
+}
+
+/* Buttons */
+
+.button-panel {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.close-btn {
+  background: #6b7280;
+  color: white;
+  border: none;
+  padding: 10px 26px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.close-btn:hover {
+  background: #4b5563;
+  transform: translateY(-1px);
+}
+
+/* Responsive */
+
+@media (max-width: 1200px) {
+  .detail-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .full-width {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-section {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: span 1;
+  }
+
+  .button-panel {
+    justify-content: center;
+  }
+}

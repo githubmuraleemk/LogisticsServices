@@ -1,0 +1,152 @@
+/* Page */
+
+.resource-container {
+  padding: 28px 35px;
+  background: #f6f8fc;
+  min-height: 100vh;
+}
+
+/* Header */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  color: #172b4d;
+}
+
+.page-header p {
+  margin-top: 6px;
+  color: #6b778c;
+  font-size: 14px;
+}
+
+/* Grid */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 24px;
+}
+
+/* Card Base */
+
+.resource-card {
+  position: relative;
+  height: 165px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.28s ease;
+  color: white;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Hover */
+
+.resource-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.16);
+}
+
+/* Icon Circle */
+
+.icon-wrapper {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  backdrop-filter: blur(3px);
+}
+
+.icon {
+  font-size: 28px;
+}
+
+/* Title */
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  padding: 0 12px;
+  line-height: 1.3;
+}
+
+/* Category Tag */
+
+.category-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Category Colors */
+
+.card-office {
+  background: linear-gradient(135deg, #4e73df, #224abe);
+}
+
+.card-master {
+  background: linear-gradient(135deg, #1cc88a, #13855c);
+}
+
+.card-user {
+  background: linear-gradient(135deg, #36b9cc, #258391);
+}
+
+.card-operations {
+  background: linear-gradient(135deg, #f6c23e, #dda20a);
+  color: #222;
+}
+
+.card-transport {
+  background: linear-gradient(135deg, #e74a3b, #b52a1d);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .resource-container {
+    padding: 20px;
+  }
+
+  .page-header h2 {
+    font-size: 28px;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 18px;
+  }
+
+  .resource-card {
+    height: 145px;
+  }
+
+  .title {
+    font-size: 16px;
+  }
+}

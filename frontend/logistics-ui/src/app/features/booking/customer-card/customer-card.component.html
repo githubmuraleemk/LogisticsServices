@@ -1,0 +1,12 @@
+<div class="customer-card">
+  <h3>Selected Customer</h3>
+
+  <p><b>Name:</b> {{ customer.name }}</p>
+  <p><b>Mobile:</b> {{ customer.mobile }}</p>
+  <p><b>City:</b> {{ customer.city }}</p>
+
+  <div class="actions">
+    <button (click)="proceed()">Proceed Booking</button>
+    <button (click)="clear.emit()">Clear</button>
+  </div>
+</div>

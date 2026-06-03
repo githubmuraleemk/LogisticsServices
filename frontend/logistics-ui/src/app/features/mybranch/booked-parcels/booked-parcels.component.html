@@ -1,0 +1,88 @@
+<div class="parcel-container">
+  <h2>📦 Booked Parcels</h2>
+
+  <div class="search-panel">
+    <!-- Tracking -->
+
+    <input
+      type="text"
+      placeholder="Search Tracking Number"
+      [(ngModel)]="trackingNumber"
+      (input)="applyFilters()"
+    />
+
+    <!-- Booking Date -->
+
+    <input type="date" [(ngModel)]="bookingDate" (change)="applyFilters()" />
+
+    <!-- Customer -->
+
+    <input
+      type="text"
+      placeholder="Search Customer Name"
+      [(ngModel)]="customerName"
+      (input)="applyFilters()"
+    />
+
+    <!-- Destination Region -->
+
+    <input
+      type="text"
+      placeholder="Search Destination Region"
+      [(ngModel)]="destinationRegion"
+      (input)="applyFilters()"
+    />
+
+    <!-- Destination Branch -->
+
+    <input
+      type="text"
+      placeholder="Search Destination Branch"
+      [(ngModel)]="destinationBranch"
+      (input)="applyFilters()"
+    />
+
+    <!-- Contact -->
+
+    <input
+      type="text"
+      placeholder="Search Contact Number"
+      [(ngModel)]="contactNumber"
+      (input)="applyFilters()"
+    />
+  </div>
+
+  <table class="parcel-table">
+    <thead>
+      <tr>
+        <th>Tracking Number</th>
+        <!--<th>Customer ID</th>-->
+        <th>Customer Name</th>
+        <th>Booking Branch</th>
+        <th>Destination Region</th>
+        <th>Destination Branch</th>
+        <th>Booking Date</th>
+        <th>Contact Number</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let parcel of filteredParcels">
+        <td>{{ parcel.trackingNumber }}</td>
+        <td>{{ getCustomerName(parcel.customerId) }}</td>
+        <td>{{ getBranchName(parcel.bookingBranchId) }}</td>
+        <td>{{ getRegionName(parcel.destinationRegionId) }}</td>
+        <td>{{ getBranchName(parcel.destinationBranchId) }}</td>
+        <td>{{ parcel.bookingDate | date: "dd-MM-yyyy" }}</td>
+        <td>{{ parcel.contactNumber }}</td>
+
+        <td>
+          <button class="view-btn" (click)="viewDetails(parcel.parcelId)">
+            View Details
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

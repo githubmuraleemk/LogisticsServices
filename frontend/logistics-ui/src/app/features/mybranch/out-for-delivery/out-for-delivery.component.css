@@ -1,0 +1,389 @@
+.container {
+  padding: 35px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.header h2 {
+  color: #22375c;
+  font-size: 38px;
+  margin-bottom: 6px;
+}
+
+.header p {
+  color: #6b7280;
+}
+
+.rows-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rows-control select {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #d8dee8;
+}
+
+.search-panel {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.search-panel input {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #d8dee8;
+  background: white;
+  font-size: 15px;
+}
+
+.table-card {
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #f5f7fb;
+}
+
+th {
+  padding: 22px;
+  color: #3d5275;
+  font-size: 18px;
+}
+
+td {
+  padding: 22px;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.tracking {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.view-btn {
+  border: none;
+  background: #edf4ff;
+  color: #2563eb;
+  padding: 12px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.delivery-btn {
+  border: none;
+  background: #dcfce7;
+  color: #047857;
+  padding: 12px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.pagination {
+  margin-top: 22px;
+  display: flex;
+  gap: 10px;
+}
+
+.pagination button {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 10px;
+  background: #eef2ff;
+  cursor: pointer;
+}
+
+.pagination button.active {
+  background: #2563eb;
+  color: white;
+}
+
+.loading,
+.empty-state {
+  margin-top: 30px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.success-msg {
+  background: #dcfce7;
+  color: #047857;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.error-msg {
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+/* MODAL */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-box,
+.popup-box {
+  background: white;
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+}
+
+.modal-box {
+  width: 650px;
+}
+
+.popup-box {
+  width: 420px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.close-btn {
+  border: none;
+  background: none;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.details-grid label {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.details-grid p {
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+.full-width {
+  grid-column: span 2;
+}
+
+.modal-footer,
+.popup-actions {
+  margin-top: 25px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.field select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid #d8dee8;
+}
+
+.confirm-btn {
+  border: none;
+  background: #22c55e;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  border: none;
+  background: #e5e7eb;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.load-btn {
+  border: none;
+  background: #16a34a;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.load-btn:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.checkbox-col {
+  width: 60px;
+  text-align: center;
+}
+
+.checkbox-col input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.selected-count {
+  margin: 15px 0;
+  color: #374151;
+}
+
+.vehicle-info {
+  margin-top: 18px;
+  background: #f8fafc;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.vehicle-info label {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.vehicle-info p {
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.info-row {
+  margin-bottom: 14px;
+}
+
+.info-row:last-child {
+  margin-bottom: 0;
+}
+
+.info-row label {
+  display: block;
+  color: #6b7280;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.info-row p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* ===============================
+   VEHICLE MODERN CARD
+================================= */
+
+.vehicle-card-modern {
+  margin-top: 22px;
+  background: #f7faff;
+  border: 1px solid #dce7f5;
+  border-radius: 26px;
+  padding: 26px 30px;
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+}
+
+.card-row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 10px 0;
+}
+
+.card-divider {
+  height: 1px;
+  background: #dfe6ee;
+  margin: 12px 0;
+}
+
+.icon-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+/* Icon Colors */
+
+.vehicle-icon {
+  background: #dbeafe;
+}
+
+.driver-icon {
+  background: #dcfce7;
+}
+
+.mobile-icon {
+  background: #ede9fe;
+}
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-text label {
+  font-size: 15px;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+.card-text h4 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #13254b;
+}

@@ -1,0 +1,187 @@
+<div class="container">
+  <div class="header">
+    <div>
+      <h2>🚚 Shift To Destination Branch</h2>
+      <p>Dispatch parcels from regional hub to destination branch</p>
+    </div>
+
+    <div class="rows-control">
+      <label>Rows:</label>
+
+      <select [(ngModel)]="rowsPerPage" (change)="onRowsPerPageChange()">
+        <option [ngValue]="5">5</option>
+        <option [ngValue]="10">10</option>
+        <option [ngValue]="20">20</option>
+        <option [ngValue]="50">50</option>
+        <option [ngValue]="'All'">All</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+
+  <div class="search-panel">
+    <input
+      type="text"
+      placeholder="Destination Branch"
+      [(ngModel)]="destinationBranch"
+      (input)="applyFilters()"
+    />
+
+    <input type="date" [(ngModel)]="bookingDate" (change)="applyFilters()" />
+  </div>
+
+  <!-- TABLE -->
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>
+            <input type="checkbox" (change)="toggleMarkAll($event)" />
+          </th>
+
+          <th>Tracking No</th>
+          <th>From Region</th>
+          <th>From Branch</th>
+          <th>Destination Branch</th>
+          <th>Booking Date</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let parcel of paginatedParcels">
+          <td>
+            <input
+              type="checkbox"
+              [checked]="
+                selectedTrackingNumbers.includes(parcel.trackingNumber)
+              "
+              (change)="toggleParcel(parcel.trackingNumber, $event)"
+            />
+          </td>
+
+          <td class="tracking">
+            {{ parcel.trackingNumber }}
+          </td>
+
+          <td>
+            {{ getRegionName(parcel.bookingRegionalId) }}
+          </td>
+
+          <td>
+            {{ getBranchName(parcel.bookingBranchId) }}
+          </td>
+
+          <td>
+            {{ getBranchName(parcel.destinationBranchId) }}
+          </td>
+
+          <td>
+            {{ parcel.bookingDate | date: "dd-MM-yyyy" }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PAGINATION -->
+
+  <div class="pagination" *ngIf="rowsPerPage !== 'All'">
+    <button
+      *ngFor="let page of pages"
+      (click)="onPageChange(page)"
+      [class.active]="currentPage === page"
+    >
+      {{ page }}
+    </button>
+  </div>
+
+  <!-- ACTION -->
+
+  <div class="action-panel">
+    <button class="shift-btn" (click)="openPopup()">
+      🚚 Shift To Branch ({{ selectedTrackingNumbers.length }})
+    </button>
+  </div>
+</div>
+
+<!-- POPUP -->
+
+<div class="modal-overlay" *ngIf="showPopup">
+  <div class="popup-box">
+    <h3>🚚 Shift Parcels To Branch</h3>
+
+    <p class="selected-count">
+      Selected Parcels :
+      {{ selectedTrackingNumbers.length }}
+    </p>
+
+    <div class="field">
+      <label>Select Vehicle</label>
+
+      <select [(ngModel)]="selectedVehicleId" (change)="onVehicleChange()">
+        <option [ngValue]="undefined">Choose vehicle</option>
+
+        <option *ngFor="let vehicle of vehicles" [ngValue]="vehicle.vehicleId">
+          {{ vehicle.vehicleNumber }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Vehicle Details Card -->
+
+    <div class="vehicle-card-modern" *ngIf="selectedVehicle">
+      <!-- Vehicle -->
+      <div class="card-row">
+        <div class="icon-circle vehicle-icon">🚚</div>
+
+        <div class="card-text">
+          <label>Vehicle No</label>
+
+          <h4>
+            {{ selectedVehicle.vehicleNumber || "-" }}
+          </h4>
+        </div>
+      </div>
+
+      <div class="card-divider"></div>
+
+      <!-- Driver -->
+      <div class="card-row">
+        <div class="icon-circle driver-icon">👤</div>
+
+        <div class="card-text">
+          <label>Driver Name</label>
+
+          <h4>
+            {{ selectedVehicle.driverName || "-" }}
+          </h4>
+        </div>
+      </div>
+
+      <div class="card-divider"></div>
+
+      <!-- Mobile -->
+      <div class="card-row">
+        <div class="icon-circle mobile-icon">📞</div>
+
+        <div class="card-text">
+          <label>Contact Number</label>
+
+          <h4>
+            {{ selectedVehicle.driverMobile || "-" }}
+          </h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="popup-actions">
+      <button class="confirm-btn" (click)="shiftToBranch()">
+        Confirm Shift
+      </button>
+
+      <button class="cancel-btn" (click)="closePopup()">Cancel</button>
+    </div>
+  </div>
+</div>

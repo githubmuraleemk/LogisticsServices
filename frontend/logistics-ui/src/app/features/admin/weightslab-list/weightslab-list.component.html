@@ -1,0 +1,93 @@
+<div class="page-container">
+  <h2 class="page-title">⚖️ Weight Slab Management</h2>
+
+  <!-- 🔍 Search + Add -->
+  <div class="card search-card">
+    <div class="search-row">
+      <input
+        placeholder="Min Weight"
+        [(ngModel)]="search.min"
+        (input)="applyFilter()"
+      />
+
+      <input
+        placeholder="Max Weight"
+        [(ngModel)]="search.max"
+        (input)="applyFilter()"
+      />
+
+      <button class="btn-primary add-btn" (click)="addNew()">+ Add Slab</button>
+    </div>
+  </div>
+
+  <!-- 📋 Table -->
+  <div class="card table-card">
+    <div *ngIf="loading" class="loader">Loading...</div>
+
+    <table class="data-table" *ngIf="!loading">
+      <thead>
+        <tr>
+          <th style="width: 80px">ID</th>
+          <th>Min Weight</th>
+          <th>Max Weight</th>
+          <th>Description</th>
+          <th style="width: 160px">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let s of filtered">
+          <td>{{ s.slabId }}</td>
+          <td>{{ s.minWeight }}</td>
+          <td>{{ s.maxWeight }}</td>
+          <td>{{ s.description }}</td>
+          <td class="actions">
+            <button class="btn-edit" (click)="edit(s)">Edit</button>
+            <button class="btn-delete" (click)="delete(s)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ✅ MODAL -->
+  <div class="modal-backdrop" *ngIf="editMode">
+    <div class="modal-card">
+      <h3>
+        {{ selected.slabId ? "✏️ Edit Weight Slab" : "➕ Add Weight Slab" }}
+      </h3>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Min Weight</label>
+          <input type="number" [(ngModel)]="selected.minWeight" />
+        </div>
+
+        <div class="form-field">
+          <label>Max Weight</label>
+          <input type="number" [(ngModel)]="selected.maxWeight" />
+        </div>
+
+        <div class="form-field">
+          <label>Description</label>
+          <textarea rows="2" [(ngModel)]="selected.description"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-primary" (click)="save()">Save</button>
+
+        <button
+          class="btn-delete"
+          *ngIf="selected.slabId"
+          (click)="delete(selected)"
+        >
+          Delete
+        </button>
+
+        <button class="btn-secondary" (click)="reset()">Reset</button>
+        <button class="btn-light" (click)="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

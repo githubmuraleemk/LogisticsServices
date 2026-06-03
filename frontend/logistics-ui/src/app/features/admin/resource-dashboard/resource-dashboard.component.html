@@ -1,0 +1,29 @@
+<div class="resource-container">
+  <div class="page-header">
+    <div>
+      <h2>⚙️ Resource Management</h2>
+      <p>Manage logistics masters, offices, users and transport resources</p>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div
+      class="resource-card"
+      *ngFor="let card of cards"
+      [ngClass]="getCategoryClass(card.category)"
+      (click)="navigate(card.route)"
+    >
+      <div class="icon-wrapper">
+        <div class="icon">{{ card.icon }}</div>
+      </div>
+
+      <div class="title">
+        {{ card.title }}
+      </div>
+
+      <div class="category-tag">
+        {{ card.category | titlecase }}
+      </div>
+    </div>
+  </div>
+</div>

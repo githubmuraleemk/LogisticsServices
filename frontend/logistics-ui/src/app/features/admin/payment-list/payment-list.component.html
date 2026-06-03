@@ -1,0 +1,67 @@
+<div class="page-container">
+  <h2 class="page-title">💳 Payment Management</h2>
+
+  <!-- 🔍 SEARCH -->
+  <div class="card">
+    <div class="search-row">
+      <input
+        placeholder="Parcel ID"
+        [(ngModel)]="search.parcelId"
+        (input)="applyFilter()"
+      />
+
+      <select [(ngModel)]="search.paymentMode" (change)="applyFilter()">
+        <option value="">All Modes</option>
+        <option value="CASH">CASH</option>
+        <option value="UPI">UPI</option>
+        <option value="CARD">CARD</option>
+      </select>
+
+      <select [(ngModel)]="search.status" (change)="applyFilter()">
+        <option value="">All Status</option>
+        <option value="SUCCESS">SUCCESS</option>
+        <option value="PENDING">PENDING</option>
+        <option value="FAILED">FAILED</option>
+      </select>
+
+      <button class="btn-secondary add-btn" (click)="loadPayments()">
+        Refresh
+      </button>
+    </div>
+  </div>
+
+  <!-- 📊 TABLE -->
+  <div class="card">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Parcel</th>
+          <th>Mode</th>
+          <th>Amount</th>
+          <th>Tax</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let p of filtered">
+          <td>{{ p.paymentId }}</td>
+          <td>{{ p.parcelId }}</td>
+          <td>{{ p.paymentMode }}</td>
+          <td>₹ {{ p.amount }}</td>
+          <td>₹ {{ p.taxAmount }}</td>
+          <td>
+            <strong>₹ {{ p.totalAmount }}</strong>
+          </td>
+          <td>{{ p.paymentStatus }}</td>
+          <td>{{ p.paymentDate | date: "short" }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="loading" class="loader">Loading...</div>
+  </div>
+</div>

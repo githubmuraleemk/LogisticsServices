@@ -1,0 +1,119 @@
+<div class="page-container">
+  <h2 class="page-title">📌 Status Management</h2>
+
+  <!-- 🔍 Search -->
+  <div class="card search-card">
+    <div class="search-row">
+      <input
+        placeholder="Search by code"
+        [(ngModel)]="search.code"
+        (input)="applyFilter()"
+      />
+
+      <input
+        placeholder="Search by type"
+        [(ngModel)]="search.type"
+        (input)="applyFilter()"
+      />
+
+      <input
+        placeholder="Search by description"
+        [(ngModel)]="search.description"
+        (input)="applyFilter()"
+      />
+
+      <button class="btn-primary add-btn" (click)="addNew()">
+        + Add Status
+      </button>
+    </div>
+  </div>
+
+  <!-- 📋 Table -->
+  <div class="card">
+    <div *ngIf="loading" class="loader">Loading...</div>
+
+    <table class="data-table" *ngIf="!loading">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Code</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Order</th>
+          <th>Active</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let s of filteredStatuses">
+          <td>{{ s.statusId }}</td>
+          <td>{{ s.statusCode }}</td>
+          <td>{{ s.statusType }}</td>
+          <td>{{ s.statusDescription }}</td>
+          <td>{{ s.sequenceOrder }}</td>
+          <td>
+            <span [class.active]="s.active" [class.inactive]="!s.active">
+              {{ s.active ? "Active" : "Inactive" }}
+            </span>
+          </td>
+          <td class="actions">
+            <button class="btn-edit" (click)="edit(s)">Edit</button>
+            <button class="btn-delete" (click)="delete(s)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ✅ MODAL -->
+  <div class="modal-backdrop" *ngIf="editMode">
+    <div class="modal-card">
+      <h3>
+        {{ selectedStatus.statusId ? "✏️ Edit Status" : "➕ Add Status" }}
+      </h3>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Status Code</label>
+          <input [(ngModel)]="selectedStatus.statusCode" />
+        </div>
+
+        <div class="form-field">
+          <label>Status Type</label>
+          <input [(ngModel)]="selectedStatus.statusType" />
+        </div>
+
+        <div class="form-field">
+          <label>Description</label>
+          <input [(ngModel)]="selectedStatus.statusDescription" />
+        </div>
+
+        <div class="form-field">
+          <label>Sequence Order</label>
+          <input type="number" [(ngModel)]="selectedStatus.sequenceOrder" />
+        </div>
+
+        <div class="form-field checkbox-field">
+          <label>
+            <input type="checkbox" [(ngModel)]="selectedStatus.active" />
+            Active
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-primary" (click)="save()">Save</button>
+        <button
+          class="btn-delete"
+          *ngIf="selectedStatus.statusId"
+          (click)="deleteFromEdit()"
+        >
+          Delete
+        </button>
+        <button class="btn-secondary" (click)="reset()">Reset</button>
+        <button class="btn-light" (click)="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

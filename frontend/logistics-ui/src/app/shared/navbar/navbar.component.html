@@ -1,0 +1,51 @@
+<nav class="navbar">
+  <div class="logo">Logistics</div>
+
+  <!-- Left -->
+  <div class="nav-links">
+    <a routerLink="/">Home</a>
+    <a routerLink="/about">About</a>
+  </div>
+
+  <!-- Right -->
+  <div class="nav-actions">
+    <!-- Before Login -->
+    <div *ngIf="!isLoggedIn()" class="login-dropdown">
+      <span class="login-btn">Login ▾</span>
+      <div class="dropdown-content">
+        <a routerLink="/user-login">User Login</a>
+        <a routerLink="/admin-login">Admin Login</a>
+      </div>
+    </div>
+
+    <!-- After Login -->
+    <div *ngIf="isLoggedIn()" class="menu">
+      <!--<a routerLink="/booking">Booking</a>-->
+      <a routerLink="/customer-search">Booking</a>
+      <a routerLink="/tracking">Tracking</a>
+      <a routerLink="/loading">Loading</a>
+      <a routerLink="/unloading">Unloading</a>
+      <a routerLink="/dashboard">Dashboard</a>
+      <a routerLink="/reports">Reports</a>
+      <a routerLink="/my-branch">MyBranch</a>
+
+      <!-- Admin Only -->
+      <a *ngIf="role === 'SUPER_ADMIN'" routerLink="/resource">Resource</a>
+
+      <!-- MyRegion -->
+
+      <a
+        *ngIf="
+          role === 'SUPER_ADMIN' ||
+          role === 'REGIONAL_MANAGER' ||
+          role === 'REGIONAL_EXECUTIVE'
+        "
+        routerLink="/my-regional"
+      >
+        MyRegion
+      </a>
+
+      <a (click)="logout()">Logout</a>
+    </div>
+  </div>
+</nav>
