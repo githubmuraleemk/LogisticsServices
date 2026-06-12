@@ -13,7 +13,8 @@ import { MasterService, RateCard } from '../../../core/services/master.service';
 export class RatecardListComponent implements OnInit {
   articles: any[] = [];
   slabs: any[] = [];
-  zones: any[] = [];
+  //zones: any[] = [];
+  regions: any[] = [];
 
   getArticleName(id: number) {
     return this.articles.find((a) => a.articleId === id)?.articleName || id;
@@ -27,10 +28,18 @@ export class RatecardListComponent implements OnInit {
 
   selected: RateCard = {} as RateCard;
 
+  /*
   search = {
     articleId: '',
     fromZone: '',
     toZone: '',
+  };
+  */
+
+  search = {
+    articleId: '',
+    fromRegion: '',
+    toRegion: '',
   };
 
   constructor(private service: MasterService) {}
@@ -40,13 +49,24 @@ export class RatecardListComponent implements OnInit {
     this.service.getAllArticles().subscribe((res) => (this.articles = res));
     this.service.getAllWeightSlabs().subscribe((res) => (this.slabs = res));
     //this.service.getZones().subscribe(res => this.zones = res);
+    /*
     this.service.getZones().subscribe((res) => {
       this.zones = res;
     });
+    */
+    this.service.getRegions().subscribe((res) => {
+      this.regions = res;
+    });
   }
 
+  /*
   getZoneName(id: number) {
     return this.zones.find((z) => z.zoneId === id)?.zoneName || id;
+  }
+    */
+
+  getRegionName(id: number) {
+    return this.regions.find((r) => r.regionalId === id)?.regionalName || id;
   }
 
   getSlabLabel(id: number) {
@@ -66,6 +86,7 @@ export class RatecardListComponent implements OnInit {
     });
   }
 
+  /*
   applyFilter() {
     this.filtered = this.rateCards.filter(
       (r) =>
@@ -77,12 +98,27 @@ export class RatecardListComponent implements OnInit {
           r.toZoneId?.toString().includes(this.search.toZone)),
     );
   }
+    */
+
+  applyFilter() {
+    this.filtered = this.rateCards.filter(
+      (r) =>
+        (!this.search.articleId ||
+          r.articleId?.toString().includes(this.search.articleId)) &&
+        (!this.search.fromRegion ||
+          r.fromRegionalId?.toString().includes(this.search.fromRegion)) &&
+        (!this.search.toRegion ||
+          r.toRegionalId?.toString().includes(this.search.toRegion)),
+    );
+  }
 
   addNew() {
     this.selected = {
       articleId: 0,
-      fromZoneId: 0,
-      toZoneId: 0,
+      //fromZoneId: 0,
+      //toZoneId: 0,
+      fromRegionalId: 0,
+      toRegionalId: 0,
       slabId: 0,
       basePrice: 0,
       perKgPrice: 0,
@@ -112,6 +148,20 @@ export class RatecardListComponent implements OnInit {
   }
 
   save() {
+    if (!this.selected.fromRegionalId) {
+      alert('From Region is required');
+      return;
+    }
+
+    if (!this.selected.toRegionalId) {
+      alert('To Region is required');
+      return;
+    }
+
+    if (this.selected.fromRegionalId === this.selected.toRegionalId) {
+      alert('From Region and To Region cannot be same');
+      return;
+    }
     if (!this.selected.articleId) {
       alert('Article is required');
       return;

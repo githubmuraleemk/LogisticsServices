@@ -21,8 +21,10 @@ export interface Status {
 export interface RateCard {
   rateId?: number;
   articleId: number;
-  fromZoneId: number;
-  toZoneId: number;
+  //fromZoneId: number;
+  //toZoneId: number;
+  fromRegionalId: number;
+  toRegionalId: number;
   slabId: number;
   basePrice: number;
   perKgPrice: number;

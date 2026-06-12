@@ -1,26 +1,22 @@
 <nav class="navbar">
   <div class="logo">Logistics</div>
 
-  <!-- Left -->
   <div class="nav-links">
     <a routerLink="/">Home</a>
     <a routerLink="/about">About</a>
   </div>
 
-  <!-- Right -->
   <div class="nav-actions">
-    <!-- Before Login -->
     <div *ngIf="!isLoggedIn()" class="login-dropdown">
       <span class="login-btn">Login ▾</span>
+
       <div class="dropdown-content">
         <a routerLink="/user-login">User Login</a>
         <a routerLink="/admin-login">Admin Login</a>
       </div>
     </div>
 
-    <!-- After Login -->
     <div *ngIf="isLoggedIn()" class="menu">
-      <!--<a routerLink="/booking">Booking</a>-->
       <a routerLink="/customer-search">Booking</a>
       <a routerLink="/tracking">Tracking</a>
       <a routerLink="/loading">Loading</a>
@@ -29,10 +25,7 @@
       <a routerLink="/reports">Reports</a>
       <a routerLink="/my-branch">MyBranch</a>
 
-      <!-- Admin Only -->
-      <a *ngIf="role === 'SUPER_ADMIN'" routerLink="/resource">Resource</a>
-
-      <!-- MyRegion -->
+      <a *ngIf="role === 'SUPER_ADMIN'" routerLink="/resource"> Resource </a>
 
       <a
         *ngIf="
@@ -49,3 +42,35 @@
     </div>
   </div>
 </nav>
+
+<!-- Session Information Bar -->
+
+<div *ngIf="isLoggedIn()" class="session-bar">
+  <div class="session-item">
+    👤 <strong>{{ username }}</strong>
+  </div>
+
+  <div class="session-item">
+    🛡️ <strong>{{ role }}</strong>
+  </div>
+
+  <div class="session-item">
+    📍 Regional Office:
+    <strong>{{ regionalOffice }}</strong>
+  </div>
+
+  <div class="session-item">
+    🏢 Branch Office:
+    <strong>{{ branchOffice }}</strong>
+  </div>
+
+  <div class="session-item">
+    🕒 Login:
+    <strong>{{ formattedLoginTime() }}</strong>
+  </div>
+
+  <div class="session-item">
+    ⏳ Session:
+    <strong>{{ sessionRemaining }} min remaining</strong>
+  </div>
+</div>

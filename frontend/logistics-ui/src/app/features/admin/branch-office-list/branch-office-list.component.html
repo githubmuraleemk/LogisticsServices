@@ -1,6 +1,6 @@
 <div class="list-container">
   <!-- 📋 LIST VIEW -->
-  <div *ngIf="!editMode">
+  <div *ngIf="!editMode && !addMode">
     <h2>🏬 Branch Offices</h2>
 
     <!-- 🔍 Search -->
@@ -20,6 +20,9 @@
         [(ngModel)]="search.city"
         (input)="applyFilter()"
       />
+      <button class="btn-add" (click)="addBranchOffice()">
+        + Add Branch Office
+      </button>
     </div>
 
     <!-- Loader -->
@@ -31,6 +34,7 @@
         <tr>
           <th>Code</th>
           <th>Name</th>
+          <th>Region</th>
           <th>City</th>
           <th>Status</th>
           <th>Action</th>
@@ -41,6 +45,7 @@
         <tr *ngFor="let b of filteredBranches">
           <td>{{ b.branchCode }}</td>
           <td>{{ b.branchName }}</td>
+          <td>{{ getRegionName(b.regionalId!) }}</td>
           <td>{{ b.city }}</td>
           <td>{{ b.status }}</td>
 
@@ -62,6 +67,21 @@
         <div class="form-field">
           <label>Branch Code</label>
           <input [(ngModel)]="selectedBranch.branchCode" />
+        </div>
+
+        <div class="form-field">
+          <label>Regional Name</label>
+
+          <select [(ngModel)]="selectedBranch.regionalId">
+            <option [ngValue]="null">Select Region</option>
+
+            <option
+              *ngFor="let region of regions"
+              [ngValue]="region.regionalId"
+            >
+              {{ region.regionalName }}
+            </option>
+          </select>
         </div>
 
         <div class="form-field">
@@ -95,6 +115,69 @@
         <button class="btn-danger" (click)="deleteFromEdit()">Delete</button>
         <button class="btn-secondary" (click)="reset()">Reset</button>
         <button class="btn-cancel" (click)="cancel()">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <!-- ===================== -->
+  <!-- ➕ ADD VIEW -->
+  <!-- ===================== -->
+  <div *ngIf="addMode" class="edit-wrapper">
+    <div class="edit-card">
+      <h2>➕ Add Branch Office</h2>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Branch Code</label>
+          <input [(ngModel)]="newBranch.branchCode" />
+        </div>
+
+        <div class="form-field">
+          <label>Regional Name</label>
+
+          <select [(ngModel)]="newBranch.regionalId">
+            <option [ngValue]="null">Select Region</option>
+
+            <option
+              *ngFor="let region of regions"
+              [ngValue]="region.regionalId"
+            >
+              {{ region.regionalName }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label>Branch Name</label>
+          <input [(ngModel)]="newBranch.branchName" />
+        </div>
+
+        <div class="form-field">
+          <label>City</label>
+          <input [(ngModel)]="newBranch.city" />
+        </div>
+
+        <div class="form-field">
+          <label>Postal Code</label>
+          <input [(ngModel)]="newBranch.postalCode" />
+        </div>
+
+        <div class="form-field">
+          <label>Phone</label>
+          <input [(ngModel)]="newBranch.phone" />
+        </div>
+
+        <div class="form-field full-width">
+          <label>Address</label>
+          <textarea [(ngModel)]="newBranch.address"></textarea>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn-primary" (click)="saveBranch()">Save</button>
+
+        <button class="btn-secondary" (click)="resetAdd()">Reset</button>
+
+        <button class="btn-cancel" (click)="cancelAdd()">Cancel</button>
       </div>
     </div>
   </div>

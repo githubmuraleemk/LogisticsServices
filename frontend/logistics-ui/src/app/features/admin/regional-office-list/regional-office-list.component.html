@@ -2,7 +2,7 @@
   <!-- ===================== -->
   <!-- 📋 LIST VIEW -->
   <!-- ===================== -->
-  <div *ngIf="!editMode">
+  <div *ngIf="!editMode && !addMode">
     <h2>🏢 Regional Offices</h2>
 
     <!-- 🔍 Search -->
@@ -22,6 +22,9 @@
         [(ngModel)]="search.city"
         (input)="applyFilter()"
       />
+      <button class="btn-add" (click)="addRegionalOffice()">
+        + Add Regional Office
+      </button>
     </div>
 
     <!-- 🔄 Loader -->
@@ -104,6 +107,60 @@
         <button class="btn-danger" (click)="deleteFromEdit()">Delete</button>
         <button class="btn-secondary" (click)="reset()">Reset</button>
         <button class="btn-cancel" (click)="cancel()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== -->
+  <!-- ➕ ADD VIEW -->
+  <!-- ===================== -->
+  <div *ngIf="addMode" class="edit-wrapper">
+    <div class="edit-card">
+      <h2>➕ Add Regional Office</h2>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Regional Code</label>
+          <input [(ngModel)]="newRegion.regionalCode" />
+        </div>
+
+        <div class="form-field">
+          <label>Regional Name</label>
+          <input [(ngModel)]="newRegion.regionalName" />
+        </div>
+
+        <div class="form-field">
+          <label>City</label>
+          <input [(ngModel)]="newRegion.city" />
+        </div>
+
+        <div class="form-field">
+          <label>State</label>
+          <input [(ngModel)]="newRegion.state" />
+        </div>
+
+        <div class="form-field">
+          <label>Postal Code</label>
+          <input [(ngModel)]="newRegion.postalCode" />
+        </div>
+
+        <div class="form-field">
+          <label>Phone</label>
+          <input [(ngModel)]="newRegion.phone" />
+        </div>
+
+        <div class="form-field full-width">
+          <label>Address</label>
+          <textarea [(ngModel)]="newRegion.address"></textarea>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn-primary" (click)="saveRegion()">Save</button>
+
+        <button class="btn-secondary" (click)="resetAdd()">Reset</button>
+
+        <button class="btn-cancel" (click)="cancelAdd()">Cancel</button>
       </div>
     </div>
   </div>

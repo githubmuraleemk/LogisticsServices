@@ -18,7 +18,9 @@ export class RegionalOfficeListComponent implements OnInit {
 
   // 🔁 Toggle
   editMode = false;
+  addMode = false;
   selectedRegion: any = {};
+  newRegion: any = {};
 
   search = {
     code: '',
@@ -103,5 +105,47 @@ export class RegionalOfficeListComponent implements OnInit {
   deleteFromEdit() {
     this.delete(this.selectedRegion);
     this.cancel();
+  }
+
+  addRegionalOffice() {
+    this.addMode = true;
+    this.editMode = false;
+
+    this.newRegion = {
+      regionalCode: '',
+      regionalName: '',
+      city: '',
+      state: '',
+      postalCode: '',
+      phone: '',
+      address: '',
+      status: 'ACTIVE',
+    };
+  }
+
+  cancelAdd() {
+    this.addMode = false;
+  }
+
+  resetAdd() {
+    this.addRegionalOffice();
+  }
+
+  saveRegion() {
+    if (!confirm('Save this regional office?')) {
+      return;
+    }
+
+    this.service.createRegion(this.newRegion).subscribe({
+      next: () => {
+        alert('Regional Office created successfully');
+        this.addMode = false;
+        this.loadRegions();
+      },
+      error: (err) => {
+        console.error(err);
+        alert('Failed to create regional office');
+      },
+    });
   }
 }

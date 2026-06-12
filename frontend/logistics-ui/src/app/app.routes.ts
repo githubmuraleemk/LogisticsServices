@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth.guard';
+import { roleGuard } from './core/guards/role.guard';
 import { CustomerSearchComponent } from './features/booking/customer-search/customer-search.component';
 import { ParcelBookingComponent } from './features/booking/parcel-booking/parcel-booking.component';
 import { BookingSuccessComponent } from './features/booking/booking-success/booking-success.component';
@@ -63,12 +65,23 @@ export const routes: Routes = [
       ),
   },
 
+  /*
   {
     path: 'dashboard',
     loadComponent: () =>
       import('./features/dashboard/dashboard.component').then(
         (m) => m.DashboardComponent,
       ),
+  },
+  */
+
+  {
+    path: 'dashboard',
+    loadComponent: () =>
+      import('./features/dashboard/dashboard.component').then(
+        (m) => m.DashboardComponent,
+      ),
+    canActivate: [authGuard],
   },
 
   {
@@ -109,6 +122,7 @@ export const routes: Routes = [
       import('./features/reports/reports.component').then(
         (m) => m.ReportsComponent,
       ),
+    canActivate: [authGuard],
   },
 
   /*
@@ -124,10 +138,12 @@ export const routes: Routes = [
   { path: 'customer-search', component: CustomerSearchComponent },
   { path: 'parcel-booking', component: ParcelBookingComponent },
   { path: 'booking-success', component: BookingSuccessComponent },
+
+  /*
   {
     path: 'resource',
     component: ResourceDashboardComponent,
-  },
+  }, 
   { path: 'regional', component: RegionalOfficeListComponent },
   { path: 'branch', component: BranchOfficeListComponent },
   { path: 'articles', component: ArticleListComponent },
@@ -140,12 +156,118 @@ export const routes: Routes = [
   { path: 'payments', component: PaymentListComponent },
   { path: 'invoice', component: InvoiceListComponent },
   { path: 'users', component: UserListComponent },
+   */
 
+  {
+    path: 'resource',
+    component: ResourceDashboardComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: ['SUPER_ADMIN'],
+    },
+  },
+  {
+    path: 'regional',
+    component: RegionalOfficeListComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: ['SUPER_ADMIN'],
+    },
+  },
+  {
+    path: 'branch',
+    component: BranchOfficeListComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: ['SUPER_ADMIN'],
+    },
+  },
+  {
+    path: 'articles',
+    component: ArticleListComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: ['SUPER_ADMIN'],
+    },
+  },
+  {
+    path: 'status',
+    component: StatusListComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: ['SUPER_ADMIN'],
+    },
+  },
+  {
+    path: 'rate-card',
+    component: RatecardListComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: ['SUPER_ADMIN'],
+    },
+  },
+  {
+    path: 'weight-slab',
+    component: WeightslabListComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: ['SUPER_ADMIN'],
+    },
+  },
+  {
+    path: 'customers',
+    component: CustomerListComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: ['SUPER_ADMIN'],
+    },
+  },
+  {
+    path: 'drivers',
+    component: DriverListComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: ['SUPER_ADMIN'],
+    },
+  },
+  {
+    path: 'vehicles',
+    component: VehicleListComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: ['SUPER_ADMIN'],
+    },
+  },
+  {
+    path: 'payments',
+    component: PaymentListComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: ['SUPER_ADMIN'],
+    },
+  },
+  {
+    path: 'invoice',
+    component: InvoiceListComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: ['SUPER_ADMIN'],
+    },
+  },
+  {
+    path: 'users',
+    component: UserListComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: ['SUPER_ADMIN'],
+    },
+  },
+
+  /*
   { path: 'my-branch', component: MybranchDashboardComponent },
   { path: 'my-branch/booked', component: BookedParcelsComponent },
   { path: 'my-branch/arrived', component: ArrivedParcelsComponent },
   { path: 'my-branch/shift', component: ShiftParcelsComponent },
-
   {
     path: 'my-branch/booked-parcels',
     component: BookedParcelsComponent,
@@ -155,33 +277,198 @@ export const routes: Routes = [
     component: BookedParcelDetailsComponent,
     //component: ParcelDetailsComponent,
   },
-
   {
     path: 'my-branch/ready-for-delivery',
     component: ReadyForDeliveryComponent,
   },
-
   {
     path: 'my-branch/out-for-delivery',
     component: OutForDeliveryComponent,
   },
-
   {
     path: 'my-branch/door-delivery',
     component: DoorDeliveryStatusComponent,
   },
+  */
 
+  {
+    path: 'my-branch',
+    component: MybranchDashboardComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: [
+        'BRANCH_MANAGER',
+        'BRANCH_EXECUTIVE',
+        'REGIONAL_MANAGER',
+        'REGIONAL_EXECUTIVE',
+      ],
+    },
+  },
+  {
+    path: 'my-branch/booked',
+    component: BookedParcelsComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: [
+        'BRANCH_MANAGER',
+        'BRANCH_EXECUTIVE',
+        'REGIONAL_MANAGER',
+        'REGIONAL_EXECUTIVE',
+      ],
+    },
+  },
+  {
+    path: 'my-branch/arrived',
+    component: ArrivedParcelsComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: [
+        'BRANCH_MANAGER',
+        'BRANCH_EXECUTIVE',
+        'REGIONAL_MANAGER',
+        'REGIONAL_EXECUTIVE',
+      ],
+    },
+  },
+  {
+    path: 'my-branch/shift',
+    component: ShiftParcelsComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: [
+        'BRANCH_MANAGER',
+        'BRANCH_EXECUTIVE',
+        'REGIONAL_MANAGER',
+        'REGIONAL_EXECUTIVE',
+      ],
+    },
+  },
+  {
+    path: 'my-branch/booked-parcels',
+    component: BookedParcelsComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: [
+        'BRANCH_MANAGER',
+        'BRANCH_EXECUTIVE',
+        'REGIONAL_MANAGER',
+        'REGIONAL_EXECUTIVE',
+      ],
+    },
+  },
+  {
+    path: 'my-branch/booked-parcels/:id',
+    component: BookedParcelDetailsComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: [
+        'BRANCH_MANAGER',
+        'BRANCH_EXECUTIVE',
+        'REGIONAL_MANAGER',
+        'REGIONAL_EXECUTIVE',
+      ],
+    },
+  },
+  {
+    path: 'my-branch/ready-for-delivery',
+    component: ReadyForDeliveryComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: [
+        'BRANCH_MANAGER',
+        'BRANCH_EXECUTIVE',
+        'REGIONAL_MANAGER',
+        'REGIONAL_EXECUTIVE',
+      ],
+    },
+  },
+  {
+    path: 'my-branch/out-for-delivery',
+    component: OutForDeliveryComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: [
+        'BRANCH_MANAGER',
+        'BRANCH_EXECUTIVE',
+        'REGIONAL_MANAGER',
+        'REGIONAL_EXECUTIVE',
+      ],
+    },
+  },
+  {
+    path: 'my-branch/door-delivery',
+    component: DoorDeliveryStatusComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: [
+        'BRANCH_MANAGER',
+        'BRANCH_EXECUTIVE',
+        'REGIONAL_MANAGER',
+        'REGIONAL_EXECUTIVE',
+      ],
+    },
+  },
+
+  // MyRegional
+
+  {
+    path: 'my-regional',
+    component: MyregionalDashboardComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: ['SUPER_ADMIN', 'REGIONAL_MANAGER', 'REGIONAL_EXECUTIVE'],
+    },
+  },
+  {
+    path: 'my-regional/booked-parcels',
+    component: RegionalBookedParcelsComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: ['SUPER_ADMIN', 'REGIONAL_MANAGER', 'REGIONAL_EXECUTIVE'],
+    },
+  },
+  {
+    path: 'my-regional/shift-destination',
+    component: ShiftDestinationComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: ['SUPER_ADMIN', 'REGIONAL_MANAGER', 'REGIONAL_EXECUTIVE'],
+    },
+  },
+  {
+    path: 'my-regional/arrived-parcels',
+    component: RegionalArrivedParcelsComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: ['SUPER_ADMIN', 'REGIONAL_MANAGER', 'REGIONAL_EXECUTIVE'],
+    },
+  },
+  {
+    path: 'my-regional/shift-to-branch',
+    component: ShiftDestinationBranchComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: ['SUPER_ADMIN', 'REGIONAL_MANAGER', 'REGIONAL_EXECUTIVE'],
+    },
+  },
+  // Shared
   {
     path: 'shared/parcel-details/:parcelId',
     component: ParcelDetailsComponent,
   },
-
   {
-    path: 'my-regional',
-
-    component: MyregionalDashboardComponent,
+    path: 'unauthorized',
+    loadComponent: () =>
+      import('./shared/unauthorized/unauthorized.component').then(
+        (m) => m.UnauthorizedComponent,
+      ),
   },
 
+  /*
+  {
+    path: 'my-regional',
+    component: MyregionalDashboardComponent,
+  },
   {
     path: 'my-regional/booked-parcels',
     component: RegionalBookedParcelsComponent,
@@ -194,11 +481,11 @@ export const routes: Routes = [
     path: 'my-regional/arrived-parcels',
     component: RegionalArrivedParcelsComponent,
   },
-
   {
     path: 'my-regional/shift-to-branch',
     component: ShiftDestinationBranchComponent,
   },
+  */
 
   /*
   {

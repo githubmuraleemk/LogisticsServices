@@ -81,4 +81,12 @@ export class OfficeService {
   deleteBranch(id: number) {
     return this.http.delete(`${this.baseUrl}/branch-offices/${id}`);
   }
+
+  createRegion(region: any) {
+    return this.http.post(`${this.baseUrl}/regional-offices`, region);
+  }
+
+  createBranch(branch: BranchOffice) {
+    return this.http.post(`${this.baseUrl}/branch-offices`, branch);
+  }
 }

@@ -35,6 +35,14 @@ export class CustomerSearchComponent {
   loading = false;
   noResults = false;
 
+  editMode = false;
+
+  newCustomer: any = {
+    customerType: 'INDIVIDUAL',
+    creditAllowed: false,
+    status: 'ACTIVE',
+  };
+
   constructor(
     private service: CustomerService,
     private router: Router,
@@ -96,7 +104,46 @@ export class CustomerSearchComponent {
   }
 
   // ➕ Navigate to Add Customer
+  /*
   addCustomer() {
     this.router.navigate(['/admin/customers']); // align with your route
+  }
+    */
+
+  addCustomer() {
+    this.newCustomer = {
+      customerType: 'INDIVIDUAL',
+      creditAllowed: false,
+      status: 'ACTIVE',
+    };
+
+    this.editMode = true;
+  }
+
+  closeModal() {
+    this.editMode = false;
+  }
+
+  saveCustomer() {
+    if (!this.newCustomer.name || !this.newCustomer.mobile) {
+      alert('Name and Mobile are required');
+      return;
+    }
+
+    this.service.create(this.newCustomer).subscribe({
+      next: (createdCustomer) => {
+        alert('Customer Created');
+
+        this.selectedCustomer = createdCustomer;
+
+        this.editMode = false;
+
+        this.customers = [createdCustomer, ...this.customers];
+      },
+      error: (err) => {
+        console.error(err);
+        alert('Failed to create customer');
+      },
+    });
   }
 }

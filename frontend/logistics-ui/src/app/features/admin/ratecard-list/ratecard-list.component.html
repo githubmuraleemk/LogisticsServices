@@ -11,14 +11,14 @@
       />
 
       <input
-        placeholder="From Zone"
-        [(ngModel)]="search.fromZone"
+        placeholder="From Region"
+        [(ngModel)]="search.fromRegion"
         (input)="applyFilter()"
       />
 
       <input
-        placeholder="To Zone"
-        [(ngModel)]="search.toZone"
+        placeholder="To Region"
+        [(ngModel)]="search.toRegion"
         (input)="applyFilter()"
       />
 
@@ -35,7 +35,7 @@
         <tr>
           <th>ID</th>
           <th>Article</th>
-          <th>Zones</th>
+          <th>Route</th>
           <th>Slab</th>
           <th>Price</th>
           <th>Status</th>
@@ -49,10 +49,10 @@
 
           <!-- Replace ID with readable value -->
           <td>{{ getArticleName(r.articleId) }}</td>
-
-          <!--<td>{{ r.fromZoneId }} → {{ r.toZoneId }}</td>-->
           <td>
-            {{ getZoneName(r.fromZoneId) }} → {{ getZoneName(r.toZoneId) }}
+            {{ getRegionName(r.fromRegionalId) }}
+            →
+            {{ getRegionName(r.toRegionalId) }}
           </td>
 
           <!--<td>{{ r.slabId }}</td>-->
@@ -101,20 +101,42 @@
 
         <!-- From Zone -->
         <div class="form-field">
+          <!--
           <label>From Zone</label>
           <select [(ngModel)]="selected.fromZoneId">
             <option *ngFor="let z of zones" [value]="z.zoneId">
               {{ z.zoneName }}
             </option>
           </select>
+          -->
+          <label>From Region</label>
+
+          <select [(ngModel)]="selected.fromRegionalId">
+            <option [value]="0">Select Region</option>
+
+            <option *ngFor="let r of regions" [value]="r.regionalId">
+              {{ r.regionalName }}
+            </option>
+          </select>
         </div>
 
         <!-- To Zone -->
         <div class="form-field">
+          <!--
           <label>To Zone</label>
           <select [(ngModel)]="selected.toZoneId">
             <option *ngFor="let z of zones" [value]="z.zoneId">
               {{ z.zoneName }}
+            </option>
+          </select>
+        -->
+          <label>To Region</label>
+
+          <select [(ngModel)]="selected.toRegionalId">
+            <option [value]="0">Select Region</option>
+
+            <option *ngFor="let r of regions" [value]="r.regionalId">
+              {{ r.regionalName }}
             </option>
           </select>
         </div>

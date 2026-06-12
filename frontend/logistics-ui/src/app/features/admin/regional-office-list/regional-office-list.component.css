@@ -7,9 +7,18 @@ h2 {
 }
 
 /* 🔍 Search */
+/*
 .search-bar {
   display: flex;
   gap: 10px;
+  margin-bottom: 15px;
+}
+  */
+
+.search-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
   margin-bottom: 15px;
 }
 
@@ -221,4 +230,19 @@ button {
 }
 .btn-cancel {
   background: #e0e0e0;
+}
+
+.btn-add {
+  background: #4e73df;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.btn-add:hover {
+  background: #3759c7;
 }

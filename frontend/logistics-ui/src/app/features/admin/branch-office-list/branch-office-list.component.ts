@@ -19,8 +19,12 @@ export class BranchOfficeListComponent implements OnInit {
 
   loading = false;
   editMode = false;
+  addMode = false;
+
+  newBranch: BranchOffice = {} as BranchOffice;
 
   selectedBranch: BranchOffice = {} as BranchOffice;
+  regions: any[] = [];
 
   search = {
     code: '',
@@ -31,8 +35,34 @@ export class BranchOfficeListComponent implements OnInit {
   constructor(private service: OfficeService) {}
 
   ngOnInit() {
-    this.loadBranches();
+    this.loadRegions();
+    //this.loadBranches();
   }
+
+  loadRegions() {
+    this.service.getAllRegions().subscribe({
+      next: (res) => {
+        this.regions = res;
+        this.loadBranches();
+      },
+    });
+  }
+
+  /*
+  loadBranches() {
+    this.loading = true;
+
+    this.service.getAllBranches().subscribe({
+      
+      next: (res) => {
+        this.branches = res;
+        this.filteredBranches = res;
+        this.loading = false;
+      },
+      error: () => (this.loading = false),
+    });
+  }
+    */
 
   loadBranches() {
     this.loading = true;
@@ -43,8 +73,17 @@ export class BranchOfficeListComponent implements OnInit {
         this.filteredBranches = res;
         this.loading = false;
       },
-      error: () => (this.loading = false),
+
+      error: () => {
+        this.loading = false;
+      },
     });
+  }
+
+  getRegionName(regionId: number): string {
+    const region = this.regions.find((r) => r.regionalId === regionId);
+
+    return region?.regionalName || '';
   }
 
   applyFilter() {
@@ -101,5 +140,44 @@ export class BranchOfficeListComponent implements OnInit {
   deleteFromEdit() {
     this.delete(this.selectedBranch);
     this.cancel();
+  }
+
+  addBranchOffice() {
+    this.editMode = false;
+    this.addMode = true;
+
+    this.newBranch = {
+      regionalId: undefined,
+      branchCode: '',
+      branchName: '',
+      city: '',
+      postalCode: '',
+      phone: '',
+      address: '',
+      status: 'ACTIVE',
+    } as unknown as BranchOffice;
+  }
+  cancelAdd() {
+    this.addMode = false;
+  }
+  resetAdd() {
+    this.addBranchOffice();
+  }
+  saveBranch() {
+    if (!confirm('Save this branch office?')) {
+      return;
+    }
+
+    this.service.createBranch(this.newBranch).subscribe({
+      next: () => {
+        alert('Branch Office created successfully');
+        this.addMode = false;
+        this.loadBranches();
+      },
+      error: (err) => {
+        console.error(err);
+        alert('Failed to create branch office');
+      },
+    });
   }
 }
