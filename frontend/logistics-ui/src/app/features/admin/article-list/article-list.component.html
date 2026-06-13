@@ -1,8 +1,8 @@
-<div class="page-container">
-  <h2 class="page-title">📦 Article Management</h2>
+<div class="page-container ls-page">
+  <h2 class="page-title ls-page-title">📦 Article Management</h2>
 
   <!-- 🔍 Search + Add -->
-  <div class="card search-card">
+  <div class="card search-card ls-panel">
     <div class="search-row">
       <input
         placeholder="Search by name"
@@ -16,14 +16,17 @@
         (input)="applyFilter()"
       />
 
-      <button class="btn-primary add-btn" (click)="addNew()">
+      <button
+        class="btn-primary add-btn ls-btn ls-btn-primary"
+        (click)="addNew()"
+      >
         + Add Article
       </button>
     </div>
   </div>
 
   <!-- 📋 Table -->
-  <div class="card table-card">
+  <div class="card table-card ls-panel">
     <div *ngIf="loading" class="loader">Loading...</div>
 
     <table class="data-table" *ngIf="!loading">
@@ -73,15 +76,19 @@
       </div>
 
       <div class="modal-actions">
-        <button class="btn-primary" (click)="save()">Save</button>
+        <button class="btn-primary ls-btn ls-btn-primary" (click)="save()">
+          Save
+        </button>
         <button
-          class="btn-delete"
+          class="btn-delete ls-btn ls-btn-danger"
           *ngIf="selectedArticle.articleId"
           (click)="deleteFromEdit()"
         >
           Delete
         </button>
-        <button class="btn-secondary" (click)="reset()">Reset</button>
+        <button class="btn-secondary ls-btn ls-btn-secondary" (click)="reset()">
+          Reset
+        </button>
         <button class="btn-light" (click)="closeModal()">Cancel</button>
       </div>
     </div>
