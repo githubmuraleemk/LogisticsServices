@@ -1,1 +1,108 @@
-/* You can add global styles to this file, and also import other style files */
+/* =========================================================
+   Logistics Services - Global Design System Foundation
+   Phase A.1
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap");
+
+:root {
+
+  /* ==========================
+     Brand Colors
+     ========================== */
+
+  --ls-color-primary: #1f4e79;
+  --ls-color-primary-hover: #163a5a;
+
+  --ls-color-accent: #0f766e;
+  --ls-color-accent-hover: #0b5f59;
+
+  /* ==========================
+     Neutral Colors
+     ========================== */
+
+  --ls-color-page-bg: #f5f7fa;
+  --ls-color-surface: #ffffff;
+
+  --ls-color-border: #d8dee8;
+
+  --ls-color-text: #1f2937;
+  --ls-color-text-muted: #64748b;
+
+  /* ==========================
+     Status Colors
+     ========================== */
+
+  --ls-color-success: #15803d;
+  --ls-color-warning: #b45309;
+  --ls-color-danger: #b91c1c;
+  --ls-color-info: #2563eb;
+
+  /* ==========================
+     Typography
+     ========================== */
+
+  --ls-font-family: "Roboto", Arial, sans-serif;
+
+  --ls-font-size-xs: 12px;
+  --ls-font-size-sm: 13px;
+  --ls-font-size-md: 14px;
+  --ls-font-size-lg: 16px;
+  --ls-font-size-xl: 18px;
+  --ls-font-size-page-title: 24px;
+
+  /* ==========================
+     Spacing
+     ========================== */
+
+  --ls-space-1: 4px;
+  --ls-space-2: 8px;
+  --ls-space-3: 12px;
+  --ls-space-4: 16px;
+  --ls-space-5: 20px;
+  --ls-space-6: 24px;
+  --ls-space-8: 32px;
+
+  /* ==========================
+     Border Radius
+     ========================== */
+
+  --ls-radius-sm: 4px;
+  --ls-radius-md: 6px;
+  --ls-radius-lg: 8px;
+}
+
+/* =========================================================
+   Base Styles
+   ========================================================= */
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ls-font-family);
+  font-size: var(--ls-font-size-md);
+  color: var(--ls-color-text);
+  background-color: var(--ls-color-page-bg);
+}
+
+/* =========================================================
+   Heading Styles
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+}
+
+h2 {
+  font-size: var(--ls-font-size-page-title);
+  font-weight: 600;
+}/* You can add global styles to this file, and also import other style files */
