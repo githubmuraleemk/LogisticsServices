@@ -29,7 +29,7 @@
   <div class="card table-card ls-panel">
     <div *ngIf="loading" class="loader">Loading...</div>
 
-    <table class="data-table" *ngIf="!loading">
+    <table class="data-table ls-table" *ngIf="!loading">
       <thead>
         <tr>
           <th style="width: 80px">ID</th>
@@ -45,8 +45,12 @@
           <td>{{ a.articleName }}</td>
           <td>{{ a.description }}</td>
           <td class="actions">
-            <button class="btn-edit" (click)="edit(a)">Edit</button>
-            <button class="btn-delete" (click)="delete(a)">Delete</button>
+            <button class="btn-edit ls-btn ls-btn-secondary" (click)="edit(a)">
+              Edit
+            </button>
+            <button class="btn-delete ls-btn ls-btn-danger" (click)="delete(a)">
+              Delete
+            </button>
           </td>
         </tr>
       </tbody>
