@@ -6,7 +6,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap");
 
 :root {
-
   /* ==========================
      Brand Colors
      ========================== */
@@ -105,4 +104,142 @@ h6 {
 h2 {
   font-size: var(--ls-font-size-page-title);
   font-weight: 600;
-}/* You can add global styles to this file, and also import other style files */
+} /* You can add global styles to this file, and also import other style files */
+
+/* =========================================================
+   Layout Utilities
+   ========================================================= */
+
+.ls-page {
+  padding: 24px 32px;
+}
+
+.ls-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ls-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ls-row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+/* =========================================================
+   Typography Utilities
+   ========================================================= */
+
+.ls-page-title {
+  margin: 0;
+  font-size: var(--ls-font-size-page-title);
+  font-weight: 600;
+  color: var(--ls-color-text);
+}
+
+.ls-section-title {
+  margin: 0;
+  font-size: var(--ls-font-size-xl);
+  font-weight: 600;
+  color: var(--ls-color-text);
+}
+
+.ls-muted {
+  color: var(--ls-color-text-muted);
+}
+
+/* =========================================================
+   Panel Utilities
+   ========================================================= */
+
+.ls-panel {
+  background: var(--ls-color-surface);
+  border: 1px solid var(--ls-color-border);
+  border-radius: var(--ls-radius-lg);
+  padding: 20px;
+}
+
+/* =========================================================
+   Button Utilities
+   ========================================================= */
+
+.ls-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 36px;
+  padding: 0 12px;
+
+  border-radius: var(--ls-radius-md);
+  border: 1px solid transparent;
+
+  font-family: var(--ls-font-family);
+  font-size: var(--ls-font-size-sm);
+
+  cursor: pointer;
+}
+
+.ls-btn-primary {
+  background: var(--ls-color-primary);
+  color: white;
+}
+
+.ls-btn-primary:hover {
+  background: var(--ls-color-primary-hover);
+}
+
+.ls-btn-secondary {
+  background: white;
+  border-color: var(--ls-color-border);
+  color: var(--ls-color-text);
+}
+
+.ls-btn-danger {
+  background: var(--ls-color-danger);
+  color: white;
+}
+
+/* =========================================================
+   Status Badges
+   ========================================================= */
+
+.ls-badge {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 2px 8px;
+
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ls-badge-success {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.ls-badge-warning {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.ls-badge-danger {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.ls-badge-info {
+  background: #dbeafe;
+  color: #2563eb;
+}
