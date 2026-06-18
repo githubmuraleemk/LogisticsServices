@@ -72,7 +72,13 @@ export class ResourceDashboardComponent {
       icon: '📍',
       category: 'operations',
     },
-    { title: 'Invoice', route: '/invoice', icon: '🧾', category: 'operations' },
+    //{ title: 'Invoice', route: '/invoice', icon: '🧾', category: 'operations' },
+    {
+      title: 'Parcel Invoice',
+      route: '/parcel-invoice',
+      icon: '🧾',
+      category: 'operations',
+    },
     {
       title: 'Payment',
       route: '/payments',

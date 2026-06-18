@@ -1,0 +1,120 @@
+<div class="page-container">
+  <h2 class="page-title">📄 Invoice Management</h2>
+
+  <!-- Search Card -->
+
+  <div class="card search-card">
+    <div class="filter-grid">
+      <div class="filter-group">
+        <label>Booking Date</label>
+        <input type="date" [(ngModel)]="search.bookingDate" />
+      </div>
+
+      <div class="filter-group">
+        <label>Invoice No</label>
+        <input
+          type="text"
+          placeholder="Invoice Number"
+          [(ngModel)]="search.invoiceNumber"
+        />
+      </div>
+
+      <div class="filter-group">
+        <label>Tracking No</label>
+        <input
+          type="text"
+          placeholder="Tracking Number"
+          [(ngModel)]="search.trackingNumber"
+        />
+      </div>
+
+      <div class="filter-group">
+        <label>Customer Name</label>
+        <input
+          type="text"
+          placeholder="Customer Name"
+          [(ngModel)]="search.customerName"
+        />
+      </div>
+    </div>
+
+    <div class="button-row">
+      <button class="btn btn-primary" (click)="filterInvoices()">Search</button>
+
+      <button class="btn btn-secondary" (click)="resetFilters()">Reset</button>
+
+      <button class="btn btn-primary" (click)="loadInvoices()">Refresh</button>
+    </div>
+  </div>
+
+  <!-- Table Card -->
+
+  <div class="card table-card">
+    <table class="modern-table">
+      <thead>
+        <tr>
+          <th>#</th>
+
+          <th>Booking Date</th>
+
+          <th>Invoice No</th>
+
+          <th>Tracking No</th>
+
+          <th>Customer</th>
+
+          <th>Amount</th>
+
+          <th>Payment</th>
+
+          <th>Status</th>
+
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let invoice of filteredInvoices; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>
+            {{ invoice.bookingDate | date: "dd-MMM-yyyy" }}
+          </td>
+
+          <td>
+            {{ invoice.invoiceNumber }}
+          </td>
+
+          <td>
+            {{ invoice.trackingNumber }}
+          </td>
+
+          <td>
+            {{ invoice.customerName }}
+          </td>
+
+          <td>₹ {{ invoice.totalAmount | number: "1.2-2" }}</td>
+
+          <td>
+            {{ invoice.paymentMode }}
+          </td>
+
+          <td>
+            <span class="status-badge">
+              {{ invoice.status }}
+            </span>
+          </td>
+
+          <td>
+            <button class="btn btn-view" (click)="viewInvoice(invoice.id)">
+              View
+            </button>
+
+            <button class="btn btn-print" (click)="printInvoice(invoice.id)">
+              Print
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

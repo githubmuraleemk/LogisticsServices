@@ -19,7 +19,8 @@ import { CustomerListComponent } from './features/admin/customer-list/customer-l
 import { DriverListComponent } from './features/admin/driver-list/driver-list.component';
 import { VehicleListComponent } from './features/admin/vehicle-list/vehicle-list.component';
 import { PaymentListComponent } from './features/admin/payment-list/payment-list.component';
-import { InvoiceListComponent } from './features/admin/invoice-list/invoice-list.component';
+//import { InvoiceListComponent } from './features/admin/invoice-list/invoice-list.component';
+import { InvoiceListComponent } from './shared/invoice/invoice-list/invoice-list.component';
 import { UserListComponent } from './features/admin/user-list/user-list.component';
 import { BookedParcelDetailsComponent } from './features/mybranch/details/booked-parcel-details/booked-parcel-details.component';
 import { MyregionalDashboardComponent } from './features/myregional/myregional-dashboard/myregional-dashboard.component';
@@ -31,6 +32,7 @@ import { ReadyForDeliveryComponent } from './features/mybranch/ready-for-deliver
 import { OutForDeliveryComponent } from './features/mybranch/out-for-delivery/out-for-delivery.component';
 import { DoorDeliveryStatusComponent } from './features/mybranch/door-delivery-status/door-delivery-status.component';
 import { ParcelDetailsComponent } from './shared/parcel-details/parcel-details.component';
+import { InvoicePreviewComponent } from './shared/invoice/invoice-preview/invoice-preview.component';
 
 export const routes: Routes = [
   {
@@ -246,6 +248,7 @@ export const routes: Routes = [
       roles: ['SUPER_ADMIN'],
     },
   },
+  /*
   {
     path: 'invoice',
     component: InvoiceListComponent,
@@ -253,6 +256,19 @@ export const routes: Routes = [
     data: {
       roles: ['SUPER_ADMIN'],
     },
+  },
+  */
+  {
+    path: 'parcel-invoice',
+    component: InvoiceListComponent,
+    canActivate: [authGuard, roleGuard],
+    data: {
+      roles: ['SUPER_ADMIN'],
+    },
+  },
+  {
+    path: 'invoices/view/:id',
+    component: InvoicePreviewComponent,
   },
   {
     path: 'users',

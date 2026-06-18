@@ -270,3 +270,9 @@ h2 {
 .ls-table tbody tr:hover {
   background: #f8fbff;
 }
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

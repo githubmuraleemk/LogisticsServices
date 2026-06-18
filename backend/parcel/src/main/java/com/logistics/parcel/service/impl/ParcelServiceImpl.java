@@ -1,7 +1,8 @@
 package com.logistics.parcel.service.impl;
 
 import com.logistics.parcel.client.BillingClient;
-
+import com.logistics.parcel.client.InvoiceClient;
+import com.logistics.parcel.client.master.MasterClient;
 import com.logistics.parcel.dto.*;
 import com.logistics.parcel.entity.Parcel;
 import com.logistics.parcel.entity.ParcelTracking;
@@ -19,6 +20,7 @@ import com.logistics.parcel.util.TrackingNumberGenerator;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,11 +38,13 @@ public class ParcelServiceImpl implements ParcelService {
 	private final BillingClient billingClient;
 	private final MasterDataService masterDataService;
 	private final MasterService masterService;
+	private final InvoiceClient invoiceClient;
+	private final MasterClient masterClient;
 
 	public ParcelServiceImpl(ParcelRepository parcelRepository, TrackingNumberGenerator trackingNumberGenerator,
 			ParcelTrackingRepository parcelTrackingRepository, StatusRepository statusRepository,
 			BillingClient billingClient, MasterDataService masterDataService, 
-			MasterService masterService) {
+			MasterService masterService, InvoiceClient invoiceClient, MasterClient masterClient) {
 		this.parcelRepository = parcelRepository;
 		this.trackingNumberGenerator = trackingNumberGenerator;
 		this.parcelTrackingRepository = parcelTrackingRepository;
@@ -48,6 +52,8 @@ public class ParcelServiceImpl implements ParcelService {
 		this.billingClient = billingClient;
 		this.masterDataService = masterDataService;
 		this.masterService = masterService;
+		this.invoiceClient = invoiceClient;
+		this.masterClient = masterClient;
 	}
 
 	// =========================================================
@@ -369,6 +375,7 @@ public class ParcelServiceImpl implements ParcelService {
 	 * return response; }
 	 */
 
+	/*
 	@Override
 	public ParcelResponseDTO bookParcel(ParcelRequestDTO request) {
 
@@ -393,6 +400,201 @@ public class ParcelServiceImpl implements ParcelService {
 		response.setMessage("Parcel booked & billed successfully");
 
 		return response;
+	}
+	*/
+	
+	@Override
+	public ParcelResponseDTO bookParcel(
+	        ParcelRequestDTO request) {
+
+	    Parcel savedParcel = saveParcel(request);
+
+	    BillingResponse billingResponse;
+
+	    try {
+
+	        BillingRequest billingRequest =
+	                buildBillingRequest(
+	                        savedParcel,
+	                        request);
+
+	        billingResponse =
+	                billingClient.createPayment(
+	                        billingRequest);
+
+	    } catch (Exception ex) {
+
+	        throw new RuntimeException(
+	                "Billing failed after parcel creation",
+	                ex);
+	    }
+
+	    // NEW
+	    createInvoice(
+	            savedParcel,
+	            request,
+	            billingResponse);
+
+	    ParcelResponseDTO response =
+	            new ParcelResponseDTO();
+
+	    response.setParcelId(
+	            savedParcel.getParcelId());
+
+	    response.setTrackingNumber(
+	            savedParcel.getTrackingNumber());
+
+	    response.setTotalAmount(
+	            billingResponse.getTotalAmount());	    
+
+	    response.setMessage(
+	            "Parcel booked, billed & invoice generated successfully");
+
+	    return response;
+	}
+	
+	private void createInvoice(
+	        Parcel savedParcel,
+	        ParcelRequestDTO request,
+	        BillingResponse billingResponse) {
+
+	    try {
+
+	        InvoiceCreateRequest invoiceRequest =
+	                new InvoiceCreateRequest();
+
+	        // Basic Details
+	        invoiceRequest.setBookingDate(
+	                savedParcel.getBookingDate());
+
+	        invoiceRequest.setParcelId(
+	                savedParcel.getParcelId());
+
+	        invoiceRequest.setTrackingNumber(
+	                savedParcel.getTrackingNumber());
+
+	        // Regional / Branch
+	        invoiceRequest.setRegionalOfficeId(
+	                request.getBookingRegionalId());
+
+	        invoiceRequest.setBranchOfficeId(
+	                request.getBookingBranchId());
+
+	        invoiceRequest.setRegionalOfficeName(
+	                masterClient.getRegionalName(
+	                        request.getBookingRegionalId()));
+
+	        invoiceRequest.setBranchOfficeName(
+	                masterClient.getBranchName(
+	                        request.getBookingBranchId()));
+
+	        invoiceRequest.setDestinationRegionName(
+	                masterClient.getRegionalName(
+	                        request.getDestinationRegionId()));
+
+	        invoiceRequest.setDestinationBranchName(
+	                masterClient.getBranchName(
+	                        request.getDestinationBranchId()));
+	        
+	        invoiceRequest.setFromBranch(
+	                masterClient.getBranchName(
+	                        request.getBookingBranchId()));
+
+	        invoiceRequest.setToBranch(
+	                masterClient.getBranchName(
+	                        request.getDestinationBranchId()));
+	        
+	        invoiceRequest.setRegionalCode(
+	                masterClient.getRegionalCode(
+	                        request.getBookingRegionalId()));
+
+	        // Customer
+	        invoiceRequest.setCustomerName(
+	                masterClient.getCustomerName(
+	                        request.getCustomerId()));
+
+	        // Mobile not available currently
+	        invoiceRequest.setCustomerMobile(null);
+
+	        // Parcel Details
+	        invoiceRequest.setDestinationAddress(
+	                request.getDestinationAddress());
+
+	        invoiceRequest.setDestinationContact(
+	                request.getContactNumber());
+
+	        invoiceRequest.setArticleName(
+	                masterClient.getArticleName(
+	                        request.getArticleId()));
+
+	        invoiceRequest.setActualWeight(
+	                java.math.BigDecimal.valueOf(
+	                        savedParcel.getWeight()));
+
+	        invoiceRequest.setChargedWeight(
+	                java.math.BigDecimal.valueOf(
+	                        savedParcel.getWeight()));
+
+	        invoiceRequest.setPaymentMode(
+	                savedParcel.getPaymentMode());
+
+	        // Charges
+	        /*
+	        invoiceRequest.setFreightCharge(
+	                java.math.BigDecimal.valueOf(
+	                        billingResponse.getBaseAmount()));
+	                        */
+	        invoiceRequest.setFreightCharge(
+	                billingResponse.getBaseAmount() != null
+	                        ? BigDecimal.valueOf(
+	                                billingResponse.getBaseAmount())
+	                        : BigDecimal.ZERO);
+
+	        invoiceRequest.setPackingCharge(
+	                java.math.BigDecimal.ZERO);
+
+	        invoiceRequest.setInsuranceCharge(
+	                java.math.BigDecimal.ZERO);
+
+	        /*
+	        invoiceRequest.setGstAmount(
+	                java.math.BigDecimal.valueOf(
+	                        billingResponse.getTaxAmount()));
+	                        */
+	        invoiceRequest.setGstAmount(
+	                billingResponse.getTaxAmount() != null
+	                        ? BigDecimal.valueOf(
+	                                billingResponse.getTaxAmount())
+	                        : BigDecimal.ZERO);
+
+	        /*
+	        invoiceRequest.setTotalAmount(
+	                java.math.BigDecimal.valueOf(
+	                        billingResponse.getTotalAmount()));
+	                        */
+	        
+	        invoiceRequest.setTotalAmount(
+	                billingResponse.getTotalAmount() != null
+	                        ? BigDecimal.valueOf(
+	                                billingResponse.getTotalAmount())
+	                        : BigDecimal.ZERO);
+
+	        // User
+	        invoiceRequest.setCreatedBy(
+	                SecurityUtil.getCurrentUserId());
+
+	        // Create Invoice
+	        invoiceClient.createInvoice(
+	                invoiceRequest);
+
+	    } catch (Exception ex) {
+
+	        System.err.println(
+	                "Invoice creation failed for parcel "
+	                        + savedParcel.getParcelId());
+
+	        ex.printStackTrace();
+	    }
 	}
 
 	public ParcelResponse getParcelByTrackingId(String trackingId) {

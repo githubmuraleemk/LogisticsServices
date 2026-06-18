@@ -1,0 +1,149 @@
+<div class="page-container" *ngIf="!loading && invoice">
+  <div class="invoice-card">
+    <!-- Company Header -->
+
+    <div class="company-header">
+      <div class="company-logo">
+        <img src="MSP.png" alt="Company Logo" />
+      </div>
+
+      <div class="company-info">
+        <h1>{{ companyName }}</h1>
+
+        <p>{{ companyAddress }}</p>
+
+        <p>GSTIN : {{ gstNumber }}</p>
+
+        <p>Phone : {{ companyPhone }}</p>
+      </div>
+    </div>
+
+    <div class="invoice-banner">
+      <div class="invoice-number">Invoice No : {{ invoice.invoiceNumber }}</div>
+
+      <div class="invoice-status">
+        {{ invoice.status }}
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- Invoice Title -->
+
+    <div class="invoice-title">
+      <h2>TAX INVOICE</h2>
+    </div>
+
+    <!-- Invoice Information -->
+
+    <div class="summary-table">
+      <div class="summary-row">
+        <div><label>Tracking No</label>{{ invoice.trackingNumber }}</div>
+        <div>
+          <label>Booking Date</label
+          >{{ invoice.bookingDate | date: "dd-MMM-yyyy" }}
+        </div>
+      </div>
+
+      <div class="summary-row">
+        <div><label>Customer</label>{{ invoice.customerName }}</div>
+        <div><label>Mobile</label>{{ invoice.customerMobile || "-" }}</div>
+      </div>
+
+      <div class="summary-row">
+        <div><label>From Branch</label>{{ invoice.fromBranch }}</div>
+        <div><label>To Branch</label>{{ invoice.toBranch }}</div>
+      </div>
+
+      <div class="summary-row">
+        <div><label>Origin Region</label>{{ invoice.regionalOfficeName }}</div>
+        <div>
+          <label>Destination Region</label>{{ invoice.destinationRegionName }}
+        </div>
+      </div>
+
+      <div class="summary-row">
+        <div><label>Article</label>{{ invoice.articleName }}</div>
+        <div><label>Payment</label>{{ invoice.paymentMode }}</div>
+      </div>
+
+      <div class="summary-row">
+        <div><label>Actual Weight</label>{{ invoice.actualWeight }} KG</div>
+        <div><label>Charged Weight</label>{{ invoice.chargedWeight }} KG</div>
+      </div>
+
+      <div class="summary-row full-row">
+        <div>
+          <label>Delivery Address</label>
+          {{ invoice.destinationAddress }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Charge Breakup -->
+
+    <div class="section">
+      <h3>Charge Breakup</h3>
+
+      <table class="charge-table">
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th>Amount (₹)</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Freight Charge</td>
+            <td>{{ invoice.freightCharge | number: "1.2-2" }}</td>
+          </tr>
+
+          <tr>
+            <td>Packing Charge</td>
+            <td>{{ invoice.packingCharge | number: "1.2-2" }}</td>
+          </tr>
+
+          <tr>
+            <td>Insurance Charge</td>
+            <td>{{ invoice.insuranceCharge | number: "1.2-2" }}</td>
+          </tr>
+
+          <tr>
+            <td>GST Amount</td>
+            <td>{{ invoice.gstAmount | number: "1.2-2" }}</td>
+          </tr>
+
+          <tr class="total-row">
+            <td>Total Amount</td>
+            <td>₹ {{ invoice.totalAmount | number: "1.2-2" }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Signature -->
+
+    <div class="signature-section">
+      <div>
+        <p>Prepared By</p>
+
+        <div class="signature-line"></div>
+      </div>
+
+      <div>
+        <p>Authorized Signature</p>
+
+        <div class="signature-line"></div>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+
+    <div class="action-buttons no-print">
+      <button class="btn btn-print" (click)="printInvoice()">Print</button>
+
+      <button class="btn btn-close" (click)="close()">Close</button>
+    </div>
+  </div>
+</div>
