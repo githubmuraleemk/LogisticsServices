@@ -18,6 +18,7 @@ import {
 export class CustomerSearchComponent {
   // 🔍 Search Model
   search = {
+    keyword: '',
     name: '',
     mobile: '',
     phone: '',
@@ -47,6 +48,21 @@ export class CustomerSearchComponent {
     private service: CustomerService,
     private router: Router,
   ) {}
+
+  onQuickSearch() {
+    const keyword = this.search.keyword?.trim();
+
+    if (!keyword) {
+      this.searchCustomer();
+      return;
+    }
+
+    this.search.name = keyword;
+    this.search.mobile = keyword;
+    this.search.city = keyword;
+
+    this.searchCustomer();
+  }
 
   // 🔍 Search API Call
   searchCustomer() {

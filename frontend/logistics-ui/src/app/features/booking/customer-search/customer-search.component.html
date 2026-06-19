@@ -4,155 +4,156 @@
   <!-- ========================= -->
   <div *ngIf="!editMode">
     <!-- Search Card -->
-    <div class="card search-card">
-      <h2>🔍 Customer Search</h2>
-
-      <div class="grid-3">
-        <input placeholder="Name" [(ngModel)]="search.name" />
-        <input placeholder="Mobile" [(ngModel)]="search.mobile" />
-        <input placeholder="Phone" />
-
-        <input placeholder="Email" />
-        <input placeholder="City" [(ngModel)]="search.city" />
-        <input placeholder="Status" />
-      </div>
-
-      <div class="action-row">
-        <button class="btn-primary" (click)="searchCustomer()">Search</button>
+    <!-- Quick Search -->
+    <div class="card quick-search-card">
+      <div class="search-header">
+        <div>
+          <h2>🔍 Customer Search</h2>
+          <p>Search by Mobile Number, Name or City</p>
+        </div>
 
         <button class="btn-success" (click)="addCustomer()">
           + Add Customer
         </button>
       </div>
+
+      <div class="quick-search-bar">
+        <input
+          type="text"
+          placeholder="Enter Mobile, Name or City"
+          [(ngModel)]="search.keyword"
+          (keyup.enter)="onQuickSearch()"
+        />
+
+        <button class="btn-primary" (click)="onQuickSearch()">Search</button>
+      </div>
     </div>
 
-    <!-- Results + Selection -->
-    <div class="results-layout">
-      <!-- Search Results -->
-      <div class="card results-card">
-        <h3>📋 Search Results</h3>
+    <div
+      *ngFor="let c of customers"
+      class="result-card"
+      (click)="selectCustomer(c)"
+    >
+      <div class="customer-top">
+        <div class="name">👤 {{ c.name }}</div>
 
-        <div
-          *ngFor="let c of customers"
-          class="result-card"
-          (click)="selectCustomer(c)"
-        >
-          <div class="name">
-            {{ c.name }}
-          </div>
-
-          <div class="meta">
-            📞 {{ c.mobile }} &nbsp; | &nbsp; 📍 {{ c.city }}
-          </div>
-        </div>
-
-        <div class="empty-state" *ngIf="customers.length === 0">
-          No customers found
-        </div>
+        <span class="status-badge">
+          {{ c.status || "ACTIVE" }}
+        </span>
       </div>
 
-      <!-- Selected Customer -->
-      <div class="card selected-card" *ngIf="selectedCustomer">
-        <h3>👤 Selected Customer</h3>
+      <div class="meta">📞 {{ c.mobile }}</div>
 
-        <div class="customer-info">
-          <div class="info-row">
-            <span class="label">Name</span>
-            <span>{{ selectedCustomer.name }}</span>
+      <div class="meta">📍 {{ c.city }}</div>
+    </div>
+
+    <!-- Selected Customer -->
+    <!-- Customer Popup -->
+    <div class="customer-modal-overlay" *ngIf="selectedCustomer">
+      <div class="customer-modal">
+        <div class="modal-header">
+          <h3>👤 Customer Selected</h3>
+
+          <button class="close-btn" (click)="clearSelection()">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="selected-avatar">👤</div>
+
+          <div class="selected-name">
+            {{ selectedCustomer.name }}
           </div>
 
-          <div class="info-row">
-            <span class="label">Mobile</span>
-            <span>{{ selectedCustomer.mobile }}</span>
-          </div>
+          <div class="selected-detail">📞 {{ selectedCustomer.mobile }}</div>
 
-          <div class="info-row">
-            <span class="label">City</span>
-            <span>{{ selectedCustomer.city }}</span>
+          <div class="selected-detail">📍 {{ selectedCustomer.city }}</div>
+
+          <div class="selected-status">
+            {{ selectedCustomer.status || "ACTIVE" }}
           </div>
         </div>
 
-        <div class="action-row">
+        <div class="modal-footer">
           <button class="btn-primary" (click)="proceedBooking()">
             🚀 Proceed Booking
           </button>
 
           <button class="btn-secondary" (click)="clearSelection()">
-            Clear
+            Close
           </button>
         </div>
       </div>
     </div>
   </div>
+</div>
 
-  <!-- ========================= -->
-  <!-- ADD CUSTOMER -->
-  <!-- ========================= -->
-  <div *ngIf="editMode" class="edit-wrapper">
-    <div class="edit-card">
-      <h2>➕ Add Customer</h2>
+<!-- ========================= -->
+<!-- ADD CUSTOMER -->
+<!-- ========================= -->
+<div *ngIf="editMode" class="edit-wrapper">
+  <div class="edit-card">
+    <h2>➕ Add Customer</h2>
 
-      <div class="form-grid">
-        <div class="form-field">
-          <label>Name</label>
-          <input [(ngModel)]="newCustomer.name" />
-        </div>
-
-        <div class="form-field">
-          <label>Customer Type</label>
-
-          <select [(ngModel)]="newCustomer.customerType">
-            <option value="INDIVIDUAL">INDIVIDUAL</option>
-            <option value="BUSINESS">BUSINESS</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label>Mobile</label>
-          <input [(ngModel)]="newCustomer.mobile" />
-        </div>
-
-        <div class="form-field">
-          <label>Email</label>
-          <input [(ngModel)]="newCustomer.email" />
-        </div>
-
-        <div class="form-field">
-          <label>City</label>
-          <input [(ngModel)]="newCustomer.city" />
-        </div>
-
-        <div class="form-field">
-          <label>Postal Code</label>
-          <input [(ngModel)]="newCustomer.postalCode" />
-        </div>
-
-        <div class="form-field full">
-          <label>Address</label>
-          <textarea [(ngModel)]="newCustomer.address"></textarea>
-        </div>
-
-        <div class="form-field">
-          <label>Credit Allowed</label>
-
-          <select [(ngModel)]="newCustomer.creditAllowed">
-            <option [ngValue]="true">Yes</option>
-            <option [ngValue]="false">No</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label>Credit Limit</label>
-
-          <input type="number" [(ngModel)]="newCustomer.creditLimit" />
-        </div>
+    <div class="form-grid">
+      <div class="form-field">
+        <label>Name</label>
+        <input [(ngModel)]="newCustomer.name" />
       </div>
 
-      <div class="action-bar">
-        <button class="btn-primary" (click)="saveCustomer()">Save</button>
+      <div class="form-field">
+        <label>Customer Type</label>
 
-        <button class="btn-cancel" (click)="closeModal()">Cancel</button>
+        <select [(ngModel)]="newCustomer.customerType">
+          <option value="INDIVIDUAL">INDIVIDUAL</option>
+          <option value="BUSINESS">BUSINESS</option>
+        </select>
       </div>
+
+      <div class="form-field">
+        <label>Mobile</label>
+        <input [(ngModel)]="newCustomer.mobile" />
+      </div>
+
+      <div class="form-field">
+        <label>Email</label>
+        <input [(ngModel)]="newCustomer.email" />
+      </div>
+
+      <div class="form-field">
+        <label>City</label>
+        <input [(ngModel)]="newCustomer.city" />
+      </div>
+
+      <div class="form-field">
+        <label>Postal Code</label>
+        <input [(ngModel)]="newCustomer.postalCode" />
+      </div>
+
+      <div class="form-field full">
+        <label>Address</label>
+        <textarea [(ngModel)]="newCustomer.address"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label>Credit Allowed</label>
+
+        <select [(ngModel)]="newCustomer.creditAllowed">
+          <option [ngValue]="true">Yes</option>
+          <option [ngValue]="false">No</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label>Credit Limit</label>
+
+        <input type="number" [(ngModel)]="newCustomer.creditLimit" />
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <button class="btn-primary" (click)="saveCustomer()">Save</button>
+
+      <button class="btn-cancel" (click)="closeModal()">Cancel</button>
     </div>
   </div>
 </div>
