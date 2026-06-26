@@ -1,10 +1,16 @@
 package com.logistics.parcel.dto;
 
+import java.time.LocalDateTime;
+
 public class ParcelResponseDTO {
     private String trackingNumber;
     private String message;
     private Long parcelId;
     private Double totalAmount;
+    private String invoiceNumber;
+    private LocalDateTime bookingDate;
+    private Long invoiceId;    
+    
     
     public ParcelResponseDTO() {}
     
@@ -49,6 +55,32 @@ public class ParcelResponseDTO {
 	public void setMessage(String message) {
 		this.message = message;
 	}
+
+	public String getInvoiceNumber() {
+		return invoiceNumber;
+	}
+
+	public void setInvoiceNumber(String invoiceNumber) {
+		this.invoiceNumber = invoiceNumber;
+	}
+
+	public LocalDateTime getBookingDate() {
+		return bookingDate;
+	}
+
+	public void setBookingDate(LocalDateTime bookingDate) {
+		this.bookingDate = bookingDate;
+	}
+
+	public Long getInvoiceId() {
+		return invoiceId;
+	}
+
+	public void setInvoiceId(Long invoiceId) {
+		this.invoiceId = invoiceId;
+	}
+	
+	
 	
 	
     

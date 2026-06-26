@@ -1,0 +1,208 @@
+.success-page {
+  padding: 16px 20px;
+  background: #f4f7fb;
+}
+
+/* ================= Banner ================= */
+
+.success-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  background: linear-gradient(135deg, #1fa463, #2ecc71);
+  color: #fff;
+
+  padding: 12px 20px;
+  border-radius: 12px;
+
+  margin-bottom: 16px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.success-icon {
+  font-size: 38px;
+}
+
+.success-banner h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.success-banner p {
+  margin: 2px 0 0;
+  font-size: 13px;
+}
+
+/* ================= Layout ================= */
+
+.success-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) 330px;
+  gap: 18px;
+  /*align-items: start;*/
+  align-items: stretch; /* important */
+}
+
+/* ================= Cards ================= */
+
+/*
+.info-card,
+.amount-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+  */
+
+.info-card,
+.amount-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.info-card h3 {
+  margin: 0 0 14px;
+  color: #1d3557;
+  font-size: 24px;
+}
+
+/* ================= Details ================= */
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+
+  padding-bottom: 8px;
+
+  border-bottom: 1px solid #edf2f7;
+}
+
+.detail-item label {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.detail-item strong {
+  font-size: 14px;
+  color: #1d3557;
+}
+
+/* ================= Tracking ================= */
+
+.tracking-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.copy-btn {
+  border: none;
+  background: #eef5ff;
+
+  padding: 5px 8px;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+}
+
+/* ================= Amount ================= */
+/*
+.amount-card {
+  text-align: center;
+}
+  */
+
+.amount-card {
+  justify-content: space-between;
+  min-height: 50%;
+}
+
+.amount-title {
+  font-size: 15px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.amount {
+  font-size: 34px;
+  font-weight: 700;
+  color: #1565c0;
+  margin-bottom: 20px;
+}
+
+/* ================= Buttons ================= */
+
+.btn {
+  width: 100%;
+  padding: 11px;
+  margin-top: 8px; /* <-- Controls the gap */
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.btn-primary {
+  background: #1976d2;
+  color: #fff;
+}
+
+.btn-success {
+  background: #2e7d32;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #455a64;
+  color: #fff;
+}
+
+.btn:hover {
+  opacity: 0.92;
+}
+
+/* ================= Responsive ================= */
+
+@media (max-width: 992px) {
+  .success-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .amount-card {
+    order: -1;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .success-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+}

@@ -1,120 +1,227 @@
 <div class="booking-container">
-  <!-- 👤 Customer -->
-  <div class="card compact">
-    <h3>👤 Customer</h3>
+  <div class="booking-layout">
+    <!-- LEFT COLUMN -->
+    <div class="left-panel">
+      <!-- Customer Banner -->
+      <div class="customer-banner">
+        <div class="customer-item customer-name">
+          👤 {{ customer?.name ? customer?.name : "-" }}
+        </div>
 
-    <div class="grid-4">
-      <input [value]="customer?.name" disabled />
-      <input [value]="customer?.mobile" disabled />
-      <input [value]="customer?.city" disabled />
-      <input [value]="customer?.status" disabled />
-    </div>
-  </div>
+        <div class="customer-item">
+          📞 {{ customer?.mobile ? customer?.mobile : "-" }}
+        </div>
 
-  <!-- 📦 Shipment -->
-  <div class="card compact">
-    <h3>📦 Shipment</h3>
+        <div class="customer-item">
+          📍 {{ customer?.city ? customer?.city : "-" }}
+        </div>
 
-    <div class="grid-4">
-      <!-- Region -->
-      <div class="form-field">
-        <label>Region</label>
-        <select
-          [(ngModel)]="booking.destinationRegionId"
-          (change)="loadBranches(); calculateAmount()"
-        >
-          <option value="">Select</option>
-          <option *ngFor="let r of regions" [ngValue]="r.regionalId">
-            {{ r.regionalCode }} - {{ r.regionalName }}
-          </option>
-        </select>
-      </div>
-
-      <!-- Branch -->
-      <div class="form-field">
-        <label>Branch</label>
-        <select [(ngModel)]="booking.destinationBranchId">
-          <option value="">Select</option>
-          <option *ngFor="let b of destBranches" [ngValue]="b.branchId">
-            {{ b.branchCode }} - {{ b.branchName }}
-          </option>
-        </select>
-      </div>
-
-      <!-- Article -->
-      <div class="form-field">
-        <label>Article</label>
-        <select [(ngModel)]="booking.articleId" (change)="calculateAmount()">
-          <option value="">Select</option>
-          <option *ngFor="let a of articles" [ngValue]="a.articleId">
-            {{ a.articleName }}
-          </option>
-        </select>
-      </div>
-
-      <!-- Delivery -->
-      <div class="form-field">
-        <label>Delivery</label>
-        <select [(ngModel)]="booking.deliveryType">
-          <option value="DOOR_DELIVERY">Door</option>
-          <option value="PICKUP">Pickup</option>
-        </select>
-      </div>
-
-      <!-- Quantity -->
-      <div class="form-field">
-        <label>Qty</label>
-        <input
-          type="number"
-          [(ngModel)]="booking.quantity"
-          (input)="calculateAmount()"
-        />
-      </div>
-
-      <!-- Weight -->
-      <div class="form-field">
-        <label>Weight (kg)</label>
-        <input
-          type="number"
-          [(ngModel)]="booking.weight"
-          (input)="calculateAmount()"
-        />
-      </div>
-
-      <!-- Contact -->
-      <div class="form-field">
-        <label>Contact</label>
-        <input [(ngModel)]="booking.contactNumber" />
-      </div>
-
-      <!-- Payment -->
-      <div class="form-field">
-        <label>Payment</label>
-        <select [(ngModel)]="booking.paymentMode">
-          <option value="CASH">Cash</option>
-          <option value="ONLINE">Online</option>
-          <option value="CREDIT">Credit</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- Address -->
-    <div class="form-field full-width">
-      <label>Destination Address</label>
-      <textarea [(ngModel)]="booking.destinationAddress"></textarea>
-    </div>
-
-    <!-- 💳 Payment Summary -->
-    <div class="card summary compact">
-      <div class="summary-grid">
-        <div>Base: ₹ {{ baseAmount || 0 | number: "1.2-2" }}</div>
-        <div>Tax: ₹ {{ taxAmount || 0 | number: "1.2-2" }}</div>
-        <div class="total">
-          Total: ₹ {{ estimatedAmount || 0 | number: "1.2-2" }}
+        <div class="status-pill">
+          {{ customer?.status ? customer?.status : "ACTIVE" }}
         </div>
       </div>
 
-      <button class="btn-primary full-width" (click)="submit()">
+      <!-- Shipment Entry -->
+      <div class="card shipment-card">
+        <h3>📦 Shipment Entry</h3>
+
+        <div class="grid-4">
+          <div class="form-field">
+            <label>Region</label>
+            <!--<select
+              [(ngModel)]="booking.destinationRegionId"
+              (change)="loadBranches(); calculateAmount()"
+            >-->
+            <select
+              [(ngModel)]="booking.destinationRegionId"
+              (change)="onRegionChange()"
+            >
+              <option value="">Select</option>
+              <option *ngFor="let r of regions" [ngValue]="r.regionalId">
+                {{ r.regionalCode }} - {{ r.regionalName }}
+              </option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>Branch</label>
+            <!--<select [(ngModel)]="booking.destinationBranchId">-->
+            <select
+              [(ngModel)]="booking.destinationBranchId"
+              (change)="recalculateFreight()"
+            >
+              <option value="">Select</option>
+              <option *ngFor="let b of destBranches" [ngValue]="b.branchId">
+                {{ b.branchCode }} - {{ b.branchName }}
+              </option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>Article</label>
+            <!--<select
+              [(ngModel)]="booking.articleId"
+              (change)="calculateAmount()"
+            >-->
+            <select
+              [(ngModel)]="booking.articleId"
+              (change)="recalculateFreight()"
+            >
+              <option value="">Select</option>
+              <option *ngFor="let a of articles" [ngValue]="a.articleId">
+                {{ a.articleName }}
+              </option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>Delivery Type</label>
+            <!--<select [(ngModel)]="booking.deliveryType">-->
+            <select
+              [(ngModel)]="booking.deliveryType"
+              (change)="recalculateFreight()"
+            >
+              <option value="DOOR_DELIVERY">Door Delivery</option>
+              <option value="PICKUP">Pickup</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>Quantity</label>
+            <!--<input
+              type="number"
+              [(ngModel)]="booking.quantity"
+              (input)="calculateAmount()"
+            />-->
+            <input
+              type="number"
+              [(ngModel)]="booking.quantity"
+              (input)="recalculateFreight()"
+            />
+          </div>
+
+          <div class="form-field">
+            <label>Weight (Kg)</label>
+            <!--<input
+              type="number"
+              [(ngModel)]="booking.weight"
+              (input)="calculateAmount()"
+            />-->
+            <input
+              type="number"
+              [(ngModel)]="booking.weight"
+              (input)="recalculateFreight()"
+            />
+          </div>
+
+          <div class="form-field">
+            <label>Contact Number</label>
+            <input [(ngModel)]="booking.contactNumber" />
+          </div>
+
+          <div class="form-field">
+            <label>Payment Mode</label>
+            <select [(ngModel)]="booking.paymentMode">
+              <option value="CASH">Cash</option>
+              <option value="ONLINE">Online</option>
+              <option value="CREDIT">Credit</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field address-field">
+          <label>Destination Address</label>
+          <textarea [(ngModel)]="booking.destinationAddress"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="card summary-card">
+      <div class="summary-title">📋 Booking Summary</div>
+
+      <div class="summary-item">
+        <span class="summary-label">Customer</span>
+        <span class="summary-value">
+          {{ customer?.name ? customer?.name : "-" }}
+        </span>
+      </div>
+
+      <div class="summary-item">
+        <span class="summary-label">Mobile</span>
+        <span class="summary-value">
+          {{ customer?.mobile ? customer?.mobile : "-" }}
+        </span>
+      </div>
+
+      <div class="summary-item">
+        <span class="summary-label">Shipment</span>
+        <span class="summary-value">
+          {{ selectedArticleName }}
+        </span>
+      </div>
+
+      <div class="summary-item">
+        <span class="summary-label">Destination</span>
+
+        <span class="summary-value">
+          {{ selectedBranchName }}
+        </span>
+      </div>
+
+      <div class="summary-item">
+        <span class="summary-label">Quantity</span>
+        <span class="summary-value">
+          {{ quantityLabel }}
+        </span>
+      </div>
+
+      <div class="summary-item">
+        <span class="summary-label">Weight</span>
+        <span class="summary-value">
+          {{ weightLabel }}
+        </span>
+      </div>
+
+      <div class="summary-item">
+        <span class="summary-label">Delivery</span>
+        <span class="summary-value">
+          {{ deliveryLabel }}
+        </span>
+      </div>
+
+      <div class="summary-item">
+        <span class="summary-label">Payment</span>
+        <span class="summary-value">
+          {{ paymentLabel }}
+        </span>
+      </div>
+
+      <div class="freight-card">
+        <div class="summary-item">
+          <span>Base Amount</span>
+          <span> ₹ {{ baseAmount || 0 | number: "1.2-2" }} </span>
+        </div>
+
+        <div class="summary-item">
+          <span>GST</span>
+          <span> ₹ {{ taxAmount || 0 | number: "1.2-2" }} </span>
+        </div>
+
+        <hr />
+
+        <div class="freight-total-label">TOTAL FREIGHT</div>
+
+        <div class="freight-total">
+          ₹ {{ estimatedAmount || 0 | number: "1.2-2" }}
+        </div>
+      </div>
+
+      <button
+        class="btn-primary full-width"
+        style="margin-top: 16px"
+        (click)="submit()"
+      >
         🚀 Book Parcel
       </button>
     </div>

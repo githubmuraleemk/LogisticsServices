@@ -43,6 +43,8 @@ export class ParcelBookingComponent {
   baseAmount = 0;
   taxAmount = 0;
 
+  private freightTimer: any;
+
   constructor(
     private router: Router,
     private parcelService: ParcelService,
@@ -170,6 +172,13 @@ export class ParcelBookingComponent {
             state: {
               ...res,
               totalAmount: this.estimatedAmount,
+              customerName: this.customer?.name,
+              customerMobile: this.customer?.mobile,
+              destinationBranch: this.selectedBranchName,
+              articleName: this.selectedArticleName,
+              paymentMode: this.paymentLabel,
+              weight: this.booking.weight,
+              quantity: this.booking.quantity,
             },
           });
         },
@@ -211,5 +220,97 @@ export class ParcelBookingComponent {
         this.estimatedAmount = res.totalAmount;
       });
     }, 400);
+  }
+
+  get selectedArticleName(): string {
+    const article = this.articles?.find(
+      (a) => a.articleId === this.booking.articleId,
+    );
+
+    return article?.articleName || '-';
+  }
+  get quantityLabel(): string {
+    return String(this.booking.quantity || 0);
+  }
+
+  get weightLabel(): string {
+    return `${this.booking.weight || 0} Kg`;
+  }
+
+  get deliveryLabel(): string {
+    switch (this.booking.deliveryType) {
+      case 'DOOR_DELIVERY':
+        return 'Door Delivery';
+
+      case 'PICKUP':
+        return 'Pickup';
+
+      default:
+        return '-';
+    }
+  }
+
+  get paymentLabel(): string {
+    switch (this.booking.paymentMode) {
+      case 'CASH':
+        return 'Cash';
+
+      case 'ONLINE':
+        return 'Online';
+
+      case 'CREDIT':
+        return 'Credit';
+
+      default:
+        return '-';
+    }
+  }
+
+  get selectedBranchName(): string {
+    const branch = this.destBranches.find(
+      (b) => b.branchId === this.booking.destinationBranchId,
+    );
+
+    return branch ? branch.branchName : '-';
+  }
+
+  /*
+  recalculateFreight(): void {
+    if (
+      !this.booking.destinationRegionId ||
+      !this.booking.articleId ||
+      !this.booking.weight ||
+      this.booking.weight <= 0
+    ) {
+      this.baseAmount = 0;
+      this.taxAmount = 0;
+      this.estimatedAmount = 0;
+
+      return;
+    }
+
+    this.calculateAmount();
+  }
+    */
+
+  recalculateFreight(): void {
+    clearTimeout(this.freightTimer);
+
+    this.freightTimer = setTimeout(() => {
+      if (
+        !this.booking.destinationRegionId ||
+        !this.booking.articleId ||
+        !this.booking.weight
+      ) {
+        return;
+      }
+
+      this.calculateAmount();
+    }, 300);
+  }
+
+  onRegionChange(): void {
+    this.loadBranches();
+    this.recalculateFreight();
   }
 }

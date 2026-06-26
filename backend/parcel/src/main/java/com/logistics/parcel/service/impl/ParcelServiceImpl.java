@@ -430,10 +430,17 @@ public class ParcelServiceImpl implements ParcelService {
 	    }
 
 	    // NEW
+	    /*
 	    createInvoice(
 	            savedParcel,
 	            request,
 	            billingResponse);
+	            */
+	    InvoiceResponse invoiceResponse =
+	            createInvoice(
+	                    savedParcel,
+	                    request,
+	                    billingResponse);
 
 	    ParcelResponseDTO response =
 	            new ParcelResponseDTO();
@@ -445,15 +452,26 @@ public class ParcelServiceImpl implements ParcelService {
 	            savedParcel.getTrackingNumber());
 
 	    response.setTotalAmount(
-	            billingResponse.getTotalAmount());	    
+	            billingResponse.getTotalAmount());	 
+	    
+	    response.setBookingDate(
+	            savedParcel.getBookingDate());
+
+	    if (invoiceResponse != null) {
+
+	        response.setInvoiceNumber(
+	                invoiceResponse.getInvoiceNumber());
+	    }
 
 	    response.setMessage(
 	            "Parcel booked, billed & invoice generated successfully");
-
+	    
+	    response.setInvoiceId(invoiceResponse.getId());
+	    
 	    return response;
 	}
 	
-	private void createInvoice(
+	private InvoiceResponse createInvoice(
 	        Parcel savedParcel,
 	        ParcelRequestDTO request,
 	        BillingResponse billingResponse) {
@@ -584,16 +602,26 @@ public class ParcelServiceImpl implements ParcelService {
 	                SecurityUtil.getCurrentUserId());
 
 	        // Create Invoice
+	        /*
 	        invoiceClient.createInvoice(
 	                invoiceRequest);
+	                */
+	        
+	        InvoiceResponse invoiceResponse =
+	                invoiceClient.createInvoice(
+	                        invoiceRequest);
+	        
+	        return invoiceResponse;
 
 	    } catch (Exception ex) {
 
-	        System.err.println(
-	                "Invoice creation failed for parcel "
-	                        + savedParcel.getParcelId());
+	    	System.err.println(
+	    	        "Invoice creation failed for parcel "
+	    	                + savedParcel.getParcelId());
 
-	        ex.printStackTrace();
+	    	ex.printStackTrace();
+
+	    	return null;
 	    }
 	}
 

@@ -1,9 +1,122 @@
-<div class="success-container" *ngIf="data">
-  <h2>✅ Booking Successful</h2>
+<div class="success-page" *ngIf="data">
+  <!-- ================= Success Banner ================= -->
+  <div class="success-banner">
+    <div class="success-icon">✅</div>
 
-  <p><b>Tracking Number:</b> {{ data.trackingNumber }}</p>
-  <p><b>Parcel ID:</b> {{ data.parcelId }}</p>
-  <p><b>Total Amount:</b> ₹ {{ data.totalAmount }}</p>
+    <div>
+      <h2>Parcel Booked Successfully</h2>
 
-  <button routerLink="/customer-search">New Booking</button>
+      <p>
+        Your parcel has been booked and the invoice has been generated
+        successfully.
+      </p>
+    </div>
+  </div>
+
+  <!-- ================= Main Layout ================= -->
+  <div class="success-layout">
+    <!-- ========================================================= -->
+    <!-- LEFT : Booking Details -->
+    <!-- ========================================================= -->
+    <div class="info-card">
+      <h3>📦 Booking Details</h3>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <label>Tracking Number</label>
+
+          <div class="tracking-box">
+            <strong>{{ data.trackingNumber }}</strong>
+
+            <button
+              class="copy-btn"
+              type="button"
+              (click)="copyTrackingNumber()"
+            >
+              📋
+            </button>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <label>Invoice Number</label>
+
+          <strong>{{ data.invoiceNumber }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Booking Date</label>
+
+          <strong>
+            {{ data.bookingDate | date: "dd-MMM-yyyy hh:mm a" }}
+          </strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Payment Mode</label>
+
+          <strong>{{ data.paymentMode }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Customer</label>
+
+          <strong>{{ data.customerName }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Mobile</label>
+
+          <strong>{{ data.customerMobile }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Destination</label>
+
+          <strong>{{ data.destinationBranch }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Article</label>
+
+          <strong>{{ data.articleName }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Weight</label>
+
+          <strong>{{ data.weight }} Kg</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Quantity</label>
+
+          <strong>{{ data.quantity }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- RIGHT : Amount / Actions -->
+    <!-- ========================================================= -->
+    <div class="amount-card">
+      <div class="amount-title">Total Freight</div>
+
+      <div class="amount">₹ {{ data.totalAmount | number: "1.2-2" }}</div>
+
+      <div class="action-buttons">
+        <button class="btn btn-primary" (click)="printInvoice()">
+          🖨 Print Invoice
+        </button>
+
+        <button class="btn btn-success" (click)="newBooking()">
+          ➕ New Booking
+        </button>
+
+        <button class="btn btn-secondary" (click)="invoiceList()">
+          📄 Invoice List
+        </button>
+      </div>
+    </div>
+  </div>
 </div>

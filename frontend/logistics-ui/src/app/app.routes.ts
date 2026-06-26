@@ -263,7 +263,12 @@ export const routes: Routes = [
     component: InvoiceListComponent,
     canActivate: [authGuard, roleGuard],
     data: {
-      roles: ['SUPER_ADMIN'],
+      roles: [
+        'SUPER_ADMIN',
+        'REGIONAL_MANAGER',
+        'BRANCH_MANAGER',
+        'BRANCH_EXECUTIVE',
+      ],
     },
   },
   {

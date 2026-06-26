@@ -4,31 +4,74 @@
 }
 
 .card {
-  background: #fff;
-  border-radius: 10px;
-  padding: 15px;
-  margin-bottom: 15px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
 }
 
-.compact h3 {
-  margin-bottom: 10px;
+/* Customer Banner */
+
+.customer-banner {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 12px 18px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.customer-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #1d2b44;
+  font-size: 14px;
+}
+
+.customer-name {
   font-size: 16px;
+  font-weight: 700;
+}
+
+.status-pill {
+  margin-left: auto;
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Layout */
+
+.booking-layout {
+  display: grid;
+  grid-template-columns: 3fr 1.2fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Shipment Card */
+
+/*
+.shipment-card h3 {
+  margin-bottom: 14px;
+  font-size: 18px;
+  color: #1d2b44;
+}
+  */
+
+.shipment-card {
+  padding: 14px;
 }
 
 .grid-4 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
-}
-
-input,
-select,
-textarea {
-  padding: 8px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  font-size: 13px;
 }
 
 .form-field {
@@ -39,48 +82,204 @@ textarea {
 .form-field label {
   font-size: 11px;
   color: #666;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
+}
+
+input,
+select {
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #d9dee8;
+  border-radius: 6px;
+  font-size: 13px;
 }
 
 textarea {
-  height: 45px; /* 🔥 reduced from 60px */
+  width: 100%;
+  height: 58px;
+  padding: 10px;
+  border: 1px solid #d9dee8;
+  border-radius: 6px;
   resize: none;
-}
-
-.summary {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.summary-grid {
-  display: flex;
-  justify-content: space-between;
-  font-size: 14px;
-}
-
-.total {
-  font-weight: bold;
-  font-size: 16px;
+  font-size: 13px;
 }
 
 .full-width {
-  width: 100%;
+  margin-top: 10px;
 }
+
+/* Summary Card */
+
+.summary-card {
+  position: sticky;
+  top: 20px;
+  border-left: 4px solid #4a90e2;
+  padding: 14px;
+}
+
+.summary-title {
+  font-size: 20px;
+  font-weight: 700;
+
+  color: #1d2b44;
+
+  margin-bottom: 16px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.summary-label {
+  color: #6b7280;
+}
+
+.summary-value {
+  font-weight: 600;
+  color: #1d2b44;
+}
+
+/* Freight Card */
+
+.freight-card {
+  margin-top: 18px;
+
+  padding: 16px;
+
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, #0f4c81, #1d6fd6);
+
+  color: white;
+}
+
+.freight-card .summary-item {
+  color: white;
+  margin-bottom: 8px;
+}
+
+.freight-total {
+  text-align: right;
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.freight-card hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+
+  margin: 10px 0;
+}
+
+/* Buttons */
 
 .btn-primary {
+  width: 100%;
+
+  height: 42px;
+
+  border: none;
+  border-radius: 8px;
+
   background: #4a90e2;
   color: white;
-  border: none;
-  padding: 10px;
-  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+
   cursor: pointer;
+
+  transition: 0.2s;
 }
 
+.btn-primary:hover {
+  background: #3578c9;
+}
+
+/* Responsive */
+
 /*
-textarea {
-  margin-top: 10px;
-  width: 100%;
-  height: 60px;
+@media (max-width: 992px) {
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-card {
+    position: static;
+  }
+
+  .customer-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .status-pill {
+    margin-left: 0;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
   */
+
+@media (max-width: 992px) {
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-card {
+    position: static;
+  }
+
+  .customer-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.left-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.address-field {
+  grid-column: 1 / -1;
+}
+
+.address-field textarea {
+  width: 100%;
+  height: 70px;
+  resize: none;
+  box-sizing: border-box;
+}
+
+.booking-container * {
+  box-sizing: border-box;
+}
+
+.freight-total-label {
+  text-align: right;
+
+  font-size: 11px;
+
+  letter-spacing: 1px;
+
+  opacity: 0.8;
+}
